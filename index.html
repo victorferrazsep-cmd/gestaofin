@@ -314,6 +314,11 @@ tbody tr:last-child td{border-bottom:0}
 .account-row:focus-visible{outline:2px solid #72d5a3;outline-offset:-2px}
 .account-centered-cell{text-align:center}
 .account-summary{margin:0;padding:13px 15px;border-radius:12px;background:#f5f8fa;color:var(--ink);font-size:14px;font-weight:700;text-align:center}
+.account-paid-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:14px 16px;border:1px solid #d6efdf;border-radius:12px;background:#f2fbf6}
+.account-paid-total span{display:grid;gap:4px}
+.account-paid-total span:last-child{text-align:right}
+.account-paid-total small{color:var(--muted);font-size:11px}
+.account-paid-total strong{color:var(--green-dark);font-size:16px}
 .account-action-list{display:flex;justify-content:center;gap:16px;margin-top:20px}
 .account-action-button{width:52px;height:52px;border:0;border-radius:15px;background:var(--green-soft);color:var(--green-dark);font-size:25px}
 .account-action-button:hover{background:#d7f3e5}
@@ -534,7 +539,7 @@ tbody tr:last-child td{border-bottom:0}
       <div class="section-toolbar"><h2>Minhas Contas</h2><div class="toolbar-actions"><button class="btn" onclick="openAccountModal()">＋ Nova Conta</button></div></div>
       <div class="filters" id="accountFilters"><button class="filter active" data-filter="Todas">Todas</button><button class="filter" data-filter="Fixa">Fix.</button><button class="filter" data-filter="Variável">Var.</button><button class="filter" data-filter="Sazonal">Saz.</button><button class="filter" data-filter="Assinatura">Assin.</button><select class="filter" id="accountNameFilter" aria-label="Filtrar contas pelo nome"><option value="">Conta</option></select><div class="account-month-picker"><button type="button" class="filter" id="accountMonthFilter" aria-label="Filtrar contas por mês" aria-expanded="false" aria-controls="accountMonthMenu">Mês</button><div class="account-month-menu" id="accountMonthMenu" aria-label="Meses disponíveis" hidden></div></div></div>
       <div class="account-dashboard-filter" id="accountDashboardFilterNotice" hidden><span id="accountDashboardFilterLabel"></span><button type="button" id="clearAccountDashboardFilter">Limpar filtro</button></div>
-      <div class="panel"><div class="table-wrap"><table><thead><tr><th>Conta</th><th>Categoria</th><th class="account-centered-cell">Mês</th><th class="account-centered-cell">Venc</th><th class="account-centered-cell">Valor</th><th class="account-centered-cell">Status</th><th class="account-centered-cell" title="Diferença percentual em relação ao mês anterior">Δ DIF</th></tr></thead><tbody id="accountsTable"></tbody></table></div><div id="accountsEmpty" class="empty" hidden>Nenhuma conta encontrada com esses filtros.</div></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>Conta</th><th>Categoria</th><th class="account-centered-cell">Mês</th><th class="account-centered-cell">Venc</th><th class="account-centered-cell">Valor</th><th class="account-centered-cell">Status</th><th class="account-centered-cell" title="Diferença percentual em relação ao mês anterior">Δ DIF</th></tr></thead><tbody id="accountsTable"></tbody></table></div><div id="accountsEmpty" class="empty" hidden>Nenhuma conta encontrada com esses filtros.</div><div class="account-paid-total" aria-live="polite"><span><small>Contas pagas nesta lista</small><strong id="accountPaidCount">0</strong></span><span><small>Total pago</small><strong id="accountPaidTotalValue">R$ 0,00</strong></span></div></div>
     </section>
 
     <section class="page" id="page-tarefas">
@@ -2494,6 +2499,9 @@ function renderAccounts(){
  const upcomingAccountIds=new Set(accountDashboardFilter==='upcoming'?getUpcomingAccounts().map(account=>account.id):[]);
  const list=accounts.filter(a=>(accountDashboardFilter==='open'?a.status!=='Pago':accountDashboardFilter==='upcoming'?upcomingAccountIds.has(a.id):true)&&(accountFilter==='Todas'||a.category===accountFilter)&&(accountMonthFilter==='all'||a.month===accountMonthFilter)&&(!accountNameFilter||a.name===accountNameFilter)).sort((a,b)=>a.month.localeCompare(b.month)||a.due-b.due);
  $('accountsTable').innerHTML=list.map(a=>`<tr class="account-row" data-account-id="${a.id}" tabindex="0" aria-label="Abrir ações de ${escapeHTML(a.name)}"><td><strong>${escapeHTML(a.name)}</strong>${a.notes?`<br><small style="color:#8994a2">${escapeHTML(a.notes)}</small>`:''}</td><td>${escapeHTML(a.category)}</td><td class="account-centered-cell">${formatAccountMonth(a.month)}</td><td class="account-centered-cell">${a.due}</td><td class="account-centered-cell"><strong>${Number(a.value||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></td><td class="account-centered-cell"><span class="status ${a.status==='Pago'?'paid':'pending'}" role="img" aria-label="${a.status==='Pago'?'Pago':'Pendente'}" title="${a.status==='Pago'?'Pago':'Pendente'}">${a.status==='Pago'?'✓':'◷'}</span></td><td class="account-centered-cell">${formatAccountMonthDifference(a)}</td></tr>`).join('');
+ const paidAccounts=list.filter(account=>account.status==='Pago');
+ $('accountPaidCount').textContent=`${paidAccounts.length} ${paidAccounts.length===1?'conta paga':'contas pagas'}`;
+ $('accountPaidTotalValue').textContent=money(paidAccounts.reduce((total,account)=>total+Number(account.value||0),0));
  $('accountsEmpty').hidden=list.length>0;
  $('accountDashboardFilterNotice').hidden=!accountDashboardFilter;
  $('accountDashboardFilterLabel').textContent=accountDashboardFilter==='open'?'Filtro aplicado: contas em aberto':'Filtro aplicado: próximos vencimentos (7 dias)';
