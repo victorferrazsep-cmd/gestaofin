@@ -87,6 +87,21 @@ self.addEventListener('activate', event => {
   event.waitUntil(self.clients.claim());
 });
 
+self.addEventListener('pushsubscriptionchange', event => {
+  event.waitUntil((async () => {
+    if (Notification.permission === 'granted') {
+      await self.registration.showNotification('Notificações desativadas', {
+        body: 'Os avisos do FFinance foram desativados neste dispositivo.',
+        icon: ICON_URL,
+        badge: ICON_URL,
+        tag: 'fffinance-notifications-disabled',
+        data: { url: APP_URL }
+      });
+    }
+    await notifyClients({ type: 'push-subscription-changed' });
+  })());
+});
+
 self.addEventListener('push', event => {
   let payload = {};
   try {

@@ -139,6 +139,10 @@ main{padding:28px 30px 50px;min-width:0;max-width:1600px;width:100%;margin:auto}
 .task-row input{accent-color:var(--green);width:17px;height:17px}
 .task-row.done .task-name{text-decoration:line-through;color:#9aa3af}
 .task-name{flex:1;min-width:0}.date-pill{font-size:10px;color:#52715f;background:#edf8f2;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.calendar-task-button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border:0;border-bottom:1px solid #f0f2f4;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.calendar-task-button:last-child{border-bottom:0}
+.calendar-task-button:hover .task-name,.calendar-task-button:focus-visible .task-name{color:var(--green-dark)}
+.calendar-task-button:focus-visible{outline:2px solid #72d5a3;outline-offset:2px;border-radius:8px}
 .bottom-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:15px}
 .category-row{display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:10px;margin:14px 0;font-size:11px}
 .category-name{color:#566276}.bar{height:8px;border-radius:20px;background:#f0f2f4;overflow:hidden}.bar span{height:100%;display:block;border-radius:20px;background:var(--green)}
@@ -275,7 +279,7 @@ tbody tr:last-child td{border-bottom:0}
 .task-discard-backdrop{z-index:20}
 .task-edit-scope-backdrop{z-index:22}
 .task-contact-confirm-backdrop{z-index:25}
-.modal{background:#fff;width:min(500px,100%);border-radius:20px;padding:22px;box-shadow:0 20px 60px #17243a33;max-height:90vh;overflow:auto}
+.modal{background:#fff;width:min(500px,100%);border-radius:20px;padding:22px;box-shadow:0 20px 60px #17243a33;max-height:min(90vh,calc(var(--visual-viewport-height,100dvh) - 36px));overflow:auto}
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.modal-head h2{font-size:17px;margin:0}.modal-head-actions{display:flex;align-items:center;gap:8px}
 .task-participant-wrap{position:relative}
 .task-participant-button{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #e5e9ee;border-radius:10px;background:#fff;color:#657184;font-size:17px}
@@ -376,6 +380,9 @@ tbody tr:last-child td{border-bottom:0}
 @media(max-width:1050px){.app{grid-template-columns:205px 1fr}.cards{grid-template-columns:repeat(2,1fr)}main{padding:24px 20px}.grid-main{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
  input:not([type="checkbox"]):not([type="hidden"]),textarea{font-size:16px!important}
+ .modal-backdrop{padding:9px}
+ .modal{max-height:calc(var(--visual-viewport-height,100dvh) - 18px)}
+ #taskModal .modal-actions{position:sticky;bottom:-22px;padding:10px 0 22px;margin-top:12px}
  #appShell.ready{display:block}.app{display:block}.sidebar{display:none}main{padding:calc(20px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom))}
  .topbar{margin-bottom:18px;align-items:flex-start}.hello{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;column-gap:7px;align-items:center}.hello-heading{display:contents}.mobile-header-logo{display:block;grid-column:1;grid-row:1/3;align-self:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;object-fit:cover}.hello h1{grid-column:2;grid-row:1;font-size:21px}.hello p{grid-column:2;grid-row:2;font-size:11px;margin-left:0}
  .top-actions{gap:7px;flex-wrap:wrap;justify-content:flex-end}.user-email{display:none}.avatar{width:34px;height:34px;min-width:34px;min-height:34px;flex-basis:34px}.profile-trigger{width:34px;height:34px;min-width:34px;flex-basis:34px}.avatar img{width:34px;height:34px}
@@ -854,6 +861,36 @@ function base64UrlToBytes(value){
  const padding='='.repeat((4-value.length%4)%4),base64=(value+padding).replace(/-/g,'+').replace(/_/g,'/');
  return Uint8Array.from(atob(base64),char=>char.charCodeAt(0));
 }
+const PUSH_ACTIVE_STORAGE_KEY='fffinance-push-active';
+let pushWasActive=false;
+let pushDisableRequested=false;
+try{pushWasActive=sessionStorage.getItem(PUSH_ACTIVE_STORAGE_KEY)==='true'}catch(error){}
+async function showPushDisabledWarning(){
+ try{
+  if(Notification.permission==='granted'){
+   const registration=await navigator.serviceWorker.getRegistration(new URL('.',document.baseURI).pathname);
+   if(registration){
+    await registration.showNotification('Notificações desativadas',{
+     body:'Os avisos do FFinance foram desativados neste dispositivo. Toque aqui para reativá-los.',
+     icon:new URL('./icon.svg?v=4',document.baseURI).href,
+     badge:new URL('./icon.svg?v=4',document.baseURI).href,
+     tag:'fffinance-notifications-disabled',
+     data:{url:new URL('./',document.baseURI).href}
+    });
+    return;
+   }
+  }
+ }catch(error){console.error('Não foi possível mostrar o aviso de notificações desativadas.',error)}
+ toast('Os avisos foram desativados neste dispositivo. Reative-os nas configurações.');
+}
+async function handlePushActiveChange(active){
+ const previous=pushWasActive;
+ pushWasActive=Boolean(active);
+ try{sessionStorage.setItem(PUSH_ACTIVE_STORAGE_KEY,String(pushWasActive))}catch(error){}
+ if(previous&&active===false&&!pushDisableRequested){
+  await showPushDisabledWarning();
+ }
+}
 async function updatePushButton(){
  const button=$('pushNotificationsButton');
  button.hidden=!currentUser;
@@ -864,19 +901,21 @@ async function updatePushButton(){
  $('notificationPermissionButton').textContent='Ativar avisos';
  button.setAttribute('aria-label','Abrir notificações');
  button.title='Abrir notificações';
- if(!currentUser)return;
- if(getPushSupportMessage())return;
+ if(!currentUser){pushWasActive=false;sessionStorage.removeItem(PUSH_ACTIVE_STORAGE_KEY);return}
+ if(getPushSupportMessage()){await handlePushActiveChange(false);return}
+ if(Notification.permission!=='granted'){await handlePushActiveChange(false);return}
  const registration=await navigator.serviceWorker.getRegistration(new URL('.',document.baseURI).pathname);
  const subscription=await registration?.pushManager.getSubscription();
- if(!subscription)return;
+ if(!subscription){await handlePushActiveChange(false);return}
  const {data,error}=await db.from('push_subscriptions').select('endpoint').eq('user_id',currentUser.id).eq('endpoint',subscription.endpoint).maybeSingle();
  if(error)throw error;
- const active=Boolean(data);
+ const active=Notification.permission==='granted'&&Boolean(data);
  $('notificationIcon').textContent=active?'🔔 ✓':'🔔';
  $('notificationPermissionButton').textContent=active?'Desativar avisos':'Ativar avisos';
  button.dataset.active=String(active);
  button.setAttribute('aria-pressed',String(active));
  button.classList.toggle('is-enabled',active);
+ await handlePushActiveChange(active);
 }
 function setNotificationBadge(hasUnread){
  const unread=Boolean(hasUnread);
@@ -955,7 +994,26 @@ if('serviceWorker'in navigator){
  navigator.serviceWorker.addEventListener('message',event=>{
   if(event.data?.type==='push-received')setNotificationBadge(true);
   if(event.data?.type==='notifications-read')setNotificationBadge(false);
+  if(event.data?.type==='push-subscription-changed'||event.data?.type==='push-disabled'){
+   if(currentUser)void updatePushButton().catch(error=>reportError('Não foi possível verificar as notificações',error));
+  }
  });
+}
+function checkPushNotificationsAgain(){
+ if(currentUser&&document.visibilityState==='visible'){
+  void updatePushButton().catch(error=>reportError('Não foi possível verificar as notificações',error));
+ }
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible')checkPushNotificationsAgain();
+});
+window.addEventListener('focus',checkPushNotificationsAgain);
+window.addEventListener('pageshow',checkPushNotificationsAgain);
+setInterval(checkPushNotificationsAgain,60*1000);
+if(navigator.permissions?.query){
+ navigator.permissions.query({name:'notifications'}).then(permissionStatus=>{
+  permissionStatus.addEventListener('change',checkPushNotificationsAgain);
+ }).catch(()=>{});
 }
 function getPushSupportMessage(){
  if(!window.isSecureContext)return 'As notificações precisam ser ativadas pelo site HTTPS.';
@@ -975,6 +1033,7 @@ async function togglePushNotifications(){
   const registration=await navigator.serviceWorker.register(new URL('sw.js',document.baseURI),{scope:new URL('.',document.baseURI).pathname});
   let subscription=await registration.pushManager.getSubscription();
   if(button.dataset.active==='true'&&subscription){
+   pushDisableRequested=true;
    const {error}=await db.from('push_subscriptions').delete().eq('user_id',currentUser.id).eq('endpoint',subscription.endpoint);
    if(error)throw error;
    await subscription.unsubscribe();
@@ -991,7 +1050,7 @@ async function togglePushNotifications(){
   await updatePushButton();
   if(button.dataset.active==='true')await refreshNotificationBadge();
  }catch(error){reportError('Não foi possível configurar as notificações',error)}
- finally{button.disabled=false}
+  finally{button.disabled=false;pushDisableRequested=false}
 }
 $('pushNotificationsButton').addEventListener('click',()=>void openNotificationPanel());
 $('notificationPermissionButton').addEventListener('click',()=>void togglePushNotifications());
@@ -1658,8 +1717,12 @@ function readTaskSubtasks(){
 function addTaskSubtaskInput(name=''){
  const wrapper=document.createElement('div');wrapper.className='task-subtask-input';
  wrapper.innerHTML=`<button type="button" class="task-subtask-drag" data-drag-task-subtask aria-label="Mover subtarefa" title="Segure para arrastar">⋮⋮</button><input type="text" maxlength="160" data-task-subtask-name placeholder="Nome da subtarefa"><button type="button" data-remove-task-subtask aria-label="Remover subtarefa">×</button>`;
- const input=wrapper.querySelector('input');input.value=name;$('taskSubtasksEditor').append(wrapper);input.focus();
+ const input=wrapper.querySelector('input');input.value=name;$('taskSubtasksEditor').append(wrapper);
  $('saveTaskButton').disabled=false;
+ requestAnimationFrame(()=>{
+  input.focus({preventScroll:true});
+  input.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+ });
 }
 function closeModal(id,force=false){
   if(!force&&shouldConfirmModalDiscard(id)){
@@ -1723,10 +1786,12 @@ document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('clic
   $('taskWeekday').addEventListener('change',()=>{if(!$('taskRecurring').checked||$('taskRecurrenceType').value!=='weekly')return;const firstDate=nextWeekdayOnOrAfter($('taskDate').value,Number($('taskWeekday').value));if(!$('taskEndDate').value||$('taskEndDate').value<firstDate)$('taskEndDate').value=firstDate});
  $('taskHasSubtasks').addEventListener('change',event=>{
   $('taskSubtasksField').hidden=!event.currentTarget.checked;
+  $('saveTaskButton').disabled=false;
   if(event.currentTarget.checked&&!$('taskSubtasksEditor').children.length)addTaskSubtaskInput();
  });
  $('addTaskSubtask').addEventListener('click',()=>addTaskSubtaskInput());
  $('taskSubtasksEditor').addEventListener('input',()=>{$('saveTaskButton').disabled=false});
+ $('taskSubtasksEditor').addEventListener('change',()=>{$('saveTaskButton').disabled=false});
  $('taskSubtasksEditor').addEventListener('click',event=>{
   const button=event.target.closest('[data-remove-task-subtask]');
   if(button){
@@ -2747,7 +2812,7 @@ function renderCalendar(){
  for(let d=1;d<=days;d++){const iso=`${monthKey}-${String(d).padStart(2,'0')}`,isToday=iso===todayISO(),pendingTasks=taskItems.filter(task=>task.date===iso&&!task.done).length,completedTasks=taskItems.filter(task=>task.date===iso&&task.done).length,pendingAccounts=accounts.filter(account=>account.month===monthKey&&Number(account.due)===d&&account.status!=='Pago').length,paidAccounts=accounts.filter(account=>account.month===monthKey&&Number(account.due)===d&&account.status==='Pago').length,pendingCount=pendingTasks+pendingAccounts,totalCount=pendingCount+completedTasks+paidAccounts,dots=Math.min(totalCount,3),pendingDots=Math.min(pendingCount,dots),completedDots=dots-pendingDots,dotMarkup=`${'<span class="calendar-dot pending"></span>'.repeat(pendingDots)}${'<span class="calendar-dot"></span>'.repeat(completedDots)}`;cells.push(`<button class="day ${isToday?'today':''}" type="button" data-calendar-date="${iso}" aria-label="Ver ${totalCount} compromisso${totalCount===1?'':'s'} de ${fmtDate(iso)}">${d}${dots?`<span class="calendar-dots" aria-hidden="true">${dotMarkup}</span>`:''}</button>`)}
  $('calendarGrid').innerHTML=cells.join('');
  const taskEvents=taskItems.filter(task=>task.month===monthKey)
-  .map(task=>({sortDate:task.date||`${monthKey}-01`,dateLabel:task.date?task.date.slice(8,10):'Mês',name:formatTaskTitle(task),shared:task.shared,done:task.done}))
+  .map(task=>({sortDate:task.date||`${monthKey}-01`,dateLabel:task.date?task.date.slice(8,10):'Mês',name:formatTaskTitle(task),shared:task.shared,done:task.done,taskId:task.id,loanInstallmentId:task.loanInstallmentId}))
   .sort((a,b)=>Number(a.done)-Number(b.done)||a.sortDate.localeCompare(b.sortDate)||a.name.localeCompare(b.name,'pt-BR'));
  const accountEvents=accounts.filter(account=>account.month===monthKey)
   .map(account=>({sortDate:`${monthKey}-${String(account.due).padStart(2,'0')}`,dateLabel:String(account.due).padStart(2,'0'),name:account.name,done:account.status==='Pago'}))
@@ -2756,13 +2821,26 @@ function renderCalendar(){
  $('calendarAccountEvents').innerHTML=renderCalendarEvents(accountEvents,'Nenhuma conta cadastrada para este mês.');
 }
 function renderCalendarEvents(items,emptyMessage){
- return items.length?items.map(item=>`<div class="task-row"><span class="date-pill">${escapeHTML(item.dateLabel)}</span><span class="task-name">${escapeHTML(item.name)}</span><span class="status ${item.done?'paid':'pending'}">${item.done?'Concluído':'Pendente'}</span></div>`).join(''):`<div class="empty">${emptyMessage}</div>`;
+ return items.length?items.map(item=>{
+  if(item.taskId){
+   const action=item.loanInstallmentId
+    ?`openCalendarTask(null,'${escapeHTML(item.loanInstallmentId)}')`
+    :`openCalendarTask('${escapeHTML(item.taskId)}',null)`;
+   return `<button class="calendar-task-button" type="button" onclick="${action}" aria-label="Editar ${escapeHTML(item.name)}"><span class="date-pill">${escapeHTML(item.dateLabel)}</span><span class="task-name">${escapeHTML(item.name)}</span><span class="status ${item.done?'paid':'pending'}">${item.done?'Concluído':'Pendente'}</span></button>`;
+  }
+  return `<div class="task-row"><span class="date-pill">${escapeHTML(item.dateLabel)}</span><span class="task-name">${escapeHTML(item.name)}</span><span class="status ${item.done?'paid':'pending'}">${item.done?'Concluído':'Pendente'}</span></div>`;
+ }).join(''):`<div class="empty">${emptyMessage}</div>`;
 }
+ function openCalendarTask(taskId,loanInstallmentId){
+  if($('calendarMonthModal').classList.contains('show'))closeModal('calendarMonthModal',true);
+  if(loanInstallmentId)openLoanInstallmentModal(loanInstallmentId);
+  else if(taskId)openTaskModal(taskId);
+ }
 function openCalendarMonthModal(selectedDate){
  const monthKey=selectedDate.slice(0,7),taskItems=getTaskItems();
  const selectedDay=Number(selectedDate.slice(8,10));
  const taskEvents=taskItems.filter(task=>task.date===selectedDate)
-  .map(task=>({sortDate:task.date,dateLabel:task.date.slice(8,10),name:formatTaskTitle(task),shared:task.shared,done:task.done}))
+  .map(task=>({sortDate:task.date,dateLabel:task.date.slice(8,10),name:formatTaskTitle(task),shared:task.shared,done:task.done,taskId:task.id,loanInstallmentId:task.loanInstallmentId}))
   .sort((a,b)=>Number(a.done)-Number(b.done)||a.sortDate.localeCompare(b.sortDate)||a.name.localeCompare(b.name,'pt-BR'));
  const accountEvents=accounts.filter(account=>account.month===monthKey&&Number(account.due)===selectedDay)
   .map(account=>({sortDate:`${monthKey}-${String(account.due).padStart(2,'0')}`,dateLabel:String(account.due).padStart(2,'0'),name:account.name,done:account.status==='Pago'}))
@@ -2833,7 +2911,14 @@ new MutationObserver(mutations=>mutations.forEach(mutation=>{
   if(node.nodeType===Node.ELEMENT_NODE)formatAppTitles(node);
  });
 })).observe(document.body,{childList:true,subtree:true,characterData:true});
-window.addEventListener('resize',()=>drawChart());
+function syncVisualViewportHeight(){
+ const height=window.visualViewport?.height||window.innerHeight;
+ document.documentElement.style.setProperty('--visual-viewport-height',`${Math.round(height)}px`);
+}
+syncVisualViewportHeight();
+window.addEventListener('resize',()=>{syncVisualViewportHeight();drawChart()});
+window.visualViewport?.addEventListener('resize',syncVisualViewportHeight);
+window.visualViewport?.addEventListener('scroll',syncVisualViewportHeight);
 </script>
 </body>
 </html>
