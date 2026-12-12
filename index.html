@@ -163,7 +163,8 @@ main{padding:28px 30px 50px;min-width:0;max-width:1600px;width:100%;margin:auto}
 .shopping-item.completed .shopping-item-name{text-decoration:line-through;color:#8b96a5}
 .shopping-item-clickable{cursor:pointer}
 .shopping-item-clickable:focus-visible{outline:2px solid #72d5a3;outline-offset:-2px}
-.shopping-item-switch{display:flex;align-items:center;justify-content:center;padding:8px 2px!important}
+.shopping-item-switch{display:flex;align-items:center;justify-content:flex-end;padding:8px 0!important}
+.shopping-item-clickable{padding-left:12px!important}
 .shopping-item-switch .switch-control{width:30px;height:18px}
 .shopping-item-switch .switch-track{width:30px;height:18px}
 .shopping-item-switch .switch-track::after{width:12px;height:12px}
@@ -172,7 +173,8 @@ main{padding:28px 30px 50px;min-width:0;max-width:1600px;width:100%;margin:auto}
 .shopping-item-value:nth-child(3),.shopping-item-value:nth-child(4),.shopping-item-value:nth-child(6){text-align:center}
 .shopping-item-status{display:flex;align-items:center;justify-content:center;padding:8px 2px!important;text-align:center}
 .shopping-item-name{display:block;font-size:12px;font-weight:700;overflow-wrap:anywhere}
-.shopping-item-delete{display:grid;place-items:center;justify-self:center;align-self:center;width:26px;height:26px;padding:0;margin:0;border:0;border-radius:8px;background:#f2f5f7;color:#c13b50;font-size:14px;cursor:pointer}
+.shopping-item-action{display:grid;place-items:center;padding:8px 3px!important}
+.shopping-item-delete{display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center;width:26px;height:26px;padding:0;margin:0;border:0;border-radius:8px;background:#f2f5f7;color:#c13b50;font-size:14px;line-height:1;cursor:pointer}
 .shopping-item-delete:hover,.shopping-item-delete:focus-visible{background:#ffe1e6;outline:none}
 .shopping-status{padding:4px 5px;border-radius:999px;font-size:8px;font-weight:800;text-transform:uppercase}
 .shopping-status.urgente{background:#fee5ea;color:#c13b50}
@@ -427,14 +429,17 @@ tbody tr:last-child td{border-bottom:0}
  .shopping-table-grid{min-width:0;width:100%}
  .shopping-table-head{padding:7px 2px;font-size:7px;letter-spacing:0}
  .shopping-item>*{padding:7px 2px}
+ .shopping-item-action{padding:7px 2px!important}
  .shopping-item-name{font-size:11px}
  .shopping-item-value{font-size:10px}
  .shopping-status{padding:3px 4px;font-size:7px}
- .shopping-item-switch .switch-control{width:28px;height:17px}
- .shopping-item-switch .switch-track{width:28px;height:17px}
+ .shopping-item-switch{justify-content:flex-end;padding:7px 0!important}
+ .shopping-item-clickable{padding-left:10px!important}
+ .shopping-item-switch .switch-control{width:26px;height:17px}
+ .shopping-item-switch .switch-track{width:26px;height:17px}
  .shopping-item-switch .switch-track::after{width:11px;height:11px}
  .shopping-item-switch .switch-control input:checked+.switch-track::after{transform:translateX(11px)}
- .shopping-item-delete{width:24px;height:24px;font-size:13px}
+ .shopping-item-delete{width:24px;height:24px;font-size:13px;line-height:1}
  input:not([type="checkbox"]):not([type="hidden"]),textarea{font-size:16px!important}
  .modal-backdrop{padding:9px}
  .modal{max-height:calc(var(--visual-viewport-height,100dvh) - 18px)}
@@ -1441,7 +1446,7 @@ function renderShopping(){
     <div class="shopping-item-value">${escapeHTML(item.unit)}</div>
     <div class="shopping-item-status"><span class="shopping-status ${item.status.toLocaleLowerCase('pt-BR')}">${escapeHTML(shoppingStatusLabel(item.status))}</span></div>
     <div class="shopping-item-value">${escapeHTML(formatShoppingDueDate(item.dueDate))}</div>
-    <button type="button" class="shopping-item-delete" data-shopping-delete="${escapeHTML(item.id)}" aria-label="Excluir ${escapeHTML(item.name)}" title="Excluir">×</button>
+    <div class="shopping-item-action"><button type="button" class="shopping-item-delete" data-shopping-delete="${escapeHTML(item.id)}" aria-label="Excluir ${escapeHTML(item.name)}" title="Excluir">×</button></div>
    </article>`).join('');
   return `<article class="shopping-list-card" data-shopping-list="${escapeHTML(list.id)}">
    <header class="shopping-list-card-header">
