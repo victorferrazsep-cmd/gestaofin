@@ -332,6 +332,10 @@ tbody tr:last-child td{border-bottom:0}
 .task-participant-person{line-height:1}
 .task-participant-plus{position:absolute;top:3px;right:3px;font-size:12px;font-weight:700;line-height:1}
 .task-participant-button[aria-pressed="true"]{border-color:#bfe8d0;background:#effaf3;color:#07834a}
+.shopping-list-card-actions .shopping-share-button{position:relative;display:grid;place-items:center;width:auto;height:auto;min-height:0;padding:7px 10px;border:0;border-radius:8px;background:#fff;color:#657184;font-size:10px}
+.shopping-share-button:hover,.shopping-share-button:focus-visible{border-color:#bfe8d0;background:#effaf3;color:#07834a;outline:none}
+.shopping-share-person{font-size:17px;line-height:1}
+.shopping-share-plus{position:absolute;top:3px;right:3px;font-size:12px;font-weight:700;line-height:1}
 .task-participant-popover{position:absolute;top:calc(100% + 9px);right:0;z-index:12;width:min(300px,calc(100vw - 54px));padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 12px 30px #17203324}
 .task-participant-popover[hidden]{display:none}
 .task-participant-popover label{display:block;margin-bottom:8px;color:#566276;font-size:11px;font-weight:700}
@@ -427,11 +431,11 @@ tbody tr:last-child td{border-bottom:0}
 @media(max-width:700px){
  .shopping-table-grid,.shopping-item{grid-template-columns:26px minmax(60px,1fr) 32px 44px 50px 54px 24px!important}
  .shopping-table-grid{min-width:0;width:100%}
- .shopping-table-head{padding:7px 2px;font-size:7px;letter-spacing:0}
+ .shopping-table-head{padding:7px 2px;font-size:8px;letter-spacing:.2px}
  .shopping-item>*{padding:7px 2px}
  .shopping-item-action{padding:7px 2px!important}
- .shopping-item-name{font-size:11px}
- .shopping-item-value{font-size:10px}
+ .shopping-item-name{font-size:12px}
+ .shopping-item-value{font-size:11px}
  .shopping-status{padding:3px 4px;font-size:7px}
  .shopping-item-switch{justify-content:flex-end;padding:7px 0!important}
  .shopping-item-clickable{padding-left:10px!important}
@@ -697,6 +701,7 @@ tbody tr:last-child td{border-bottom:0}
     <div class="field full"><label for="shoppingItemStatus">Status</label><select id="shoppingItemStatus" required><option value="URGENTE">Urgente</option><option value="ESSENCIAL">Essencial</option><option value="NEUTRO" selected>Neutro</option></select></div>
     <div class="field full" id="shoppingItemDueDateField" hidden><label for="shoppingItemDueDate">Data limite para compra</label><input id="shoppingItemDueDate" type="date"></div>
     <div class="field full" id="shoppingItemCreatedByField" hidden><label>Incluído por</label><p class="profile-value" id="shoppingItemCreatedBy"></p></div>
+    <div class="field full" id="shoppingItemCreatedAtField" hidden><label>Data do registro</label><p class="profile-value" id="shoppingItemCreatedAt"></p></div>
    </div>
    <div class="modal-actions"><button class="btn danger" id="deleteShoppingItemButton" type="button" hidden>Excluir item</button><button class="btn outline" type="button" onclick="closeModal('shoppingItemModal')">Cancelar</button><button class="btn" id="saveShoppingItemButton" type="submit">Salvar item</button></div>
   </form>
@@ -1451,9 +1456,9 @@ function renderShopping(){
   return `<article class="shopping-list-card" data-shopping-list="${escapeHTML(list.id)}">
    <header class="shopping-list-card-header">
     <div class="shopping-list-card-heading"><strong class="shopping-list-card-title">${escapeHTML(list.name)}</strong><span class="shopping-list-card-status">${escapeHTML(status)}</span></div>
-    <div class="shopping-list-card-actions">${ownerIsCurrentUser?`<button type="button" data-shopping-share="${escapeHTML(list.id)}">Compartilhar</button>`:''}<button type="button" data-shopping-add="${escapeHTML(list.id)}">＋ Item</button></div>
+    <div class="shopping-list-card-actions">${ownerIsCurrentUser?`<button class="shopping-share-button" type="button" data-shopping-share="${escapeHTML(list.id)}" aria-label="Compartilhar ${escapeHTML(list.name)}" title="Compartilhar lista"><span class="shopping-share-person" aria-hidden="true">👤</span><span class="shopping-share-plus" aria-hidden="true">+</span></button>`:''}<button type="button" data-shopping-add="${escapeHTML(list.id)}">＋ Item</button></div>
    </header>
-   <div class="panel shopping-list-panel"><div class="shopping-table"><div class="shopping-table-grid"><div class="shopping-table-head"></div><div class="shopping-table-head">Produto</div><div class="shopping-table-head">QNTD</div><div class="shopping-table-head">MEDIDA</div><div class="shopping-table-head">Status</div><div class="shopping-table-head">Data limite</div><div class="shopping-table-head shopping-table-head-action"></div>${itemsHTML||'<div class="shopping-list-card-empty">Nenhum item nesta lista.</div>'}</div></div></div>
+   <div class="panel shopping-list-panel"><div class="shopping-table"><div class="shopping-table-grid"><div class="shopping-table-head"></div><div class="shopping-table-head">Produto</div><div class="shopping-table-head">QNTD</div><div class="shopping-table-head">MEDIDA</div><div class="shopping-table-head">Status</div><div class="shopping-table-head">Limite</div><div class="shopping-table-head shopping-table-head-action"></div>${itemsHTML||'<div class="shopping-list-card-empty">Nenhum item nesta lista.</div>'}</div></div></div>
   </article>`;
  }).join('');
  $('shoppingListsEmpty').hidden=shoppingLists.length>0;
@@ -3078,6 +3083,8 @@ function openShoppingItemModal(id=null,listId=activeShoppingListId){
  $('deleteShoppingItemButton').hidden=!item;
  $('shoppingItemCreatedByField').hidden=!item;
  $('shoppingItemCreatedBy').textContent=item?.createdByName||'';
+ $('shoppingItemCreatedAtField').hidden=!item;
+ $('shoppingItemCreatedAt').textContent=item?.createdAt?formatUserDate(item.createdAt):'';
  updateShoppingDueDateField();
  captureModalFormState('shoppingItemModal');
  $('shoppingItemModal').classList.add('show');
