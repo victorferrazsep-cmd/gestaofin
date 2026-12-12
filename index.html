@@ -1099,7 +1099,8 @@ function renderNotificationHistory(notifications){
  const merged=[...[...sharedTaskNotifications,...sharedShoppingNotifications].map(notification=>({
   title:notification.title,body:notification.body,timestamp:notification.created_at,tag:notification.tag
  })),...notifications];
- const unique=[...new Map(merged.map(notification=>[notification.tag||`${notification.title}-${notification.timestamp}`,notification])).values()];
+ const unique=[...new Map(merged.map(notification=>[notification.tag||`${notification.title}-${notification.timestamp}`,notification])).values()]
+  .sort((a,b)=>new Date(b.timestamp||0).getTime()-new Date(a.timestamp||0).getTime());
  history.innerHTML=unique.length?unique.map(notification=>`<article class="notification-item"><strong>${escapeHTML(notification.title||'FFinance')}</strong><p>${escapeHTML(notification.body||'')}</p><time>${escapeHTML(formatNotificationTime(notification.timestamp))}</time></article>`).join(''):'<div class="notification-empty">Nenhuma notificação nos últimos 2 dias.</div>';
 }
 async function loadSharedTaskNotifications(){
@@ -1126,7 +1127,12 @@ async function openNotificationPanel(){
 }
 if('serviceWorker'in navigator){
  navigator.serviceWorker.addEventListener('message',event=>{
-  if(event.data?.type==='push-received')setNotificationBadge(true);
+  if(event.data?.type==='push-received'){
+   setNotificationBadge(true);
+   if(currentUser)void loadSharedTaskNotifications()
+    .then(()=>renderNotificationHistory([]))
+    .catch(error=>reportError('Não foi possível atualizar as notificações',error));
+  }
   if(event.data?.type==='notifications-read')setNotificationBadge(false);
   if(event.data?.type==='push-subscription-changed'||event.data?.type==='push-disabled'){
    if(currentUser)void updatePushButton().catch(error=>reportError('Não foi possível verificar as notificações',error));
