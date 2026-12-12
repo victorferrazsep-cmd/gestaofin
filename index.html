@@ -32,7 +32,8 @@ button{cursor:pointer}
 .nav{display:grid;gap:7px}
 .nav button{border:0;background:transparent;color:#4c596b;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:13px}
 .nav button[hidden],.mobile-nav button[hidden]{display:none!important}
-.nav button .ico{width:20px;text-align:center;font-size:17px}
+.nav button .ico{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;text-align:center;font-size:17px;line-height:1}
+.nav button .ico svg,.mobile-nav button span svg{display:block;width:20px;height:20px;margin:auto;flex:none}
 .nav button.active,.nav button:hover{background:var(--green-soft);color:var(--green-dark)}
 .sidebar-note{margin-top:auto;background:linear-gradient(135deg,#e5f8ef,#f4fcf8);border-radius:16px;padding:19px 15px;text-align:center;color:#286348;font-size:12px;line-height:1.5}
 .sidebar-note b{display:block;font-size:23px;margin-bottom:5px}
@@ -143,11 +144,13 @@ main{padding:28px 30px 50px;min-width:0;max-width:1600px;width:100%;margin:auto}
 .shopping-list-card-actions{display:flex;align-items:center;gap:6px;flex:none}
 .shopping-list-card-actions button{border:0;border-radius:8px;padding:7px 10px;background:#fff;color:var(--green-dark);font-size:10px;font-weight:700;cursor:pointer}
 .shopping-list-card-actions button:hover,.shopping-list-card-actions button:focus-visible{background:var(--green-soft);outline:none}
+.shopping-list-card-actions button[data-shopping-add]{background:var(--green);color:#fff}
+.shopping-list-card-actions button[data-shopping-add]:hover,.shopping-list-card-actions button[data-shopping-add]:focus-visible{background:var(--green-dark);color:#fff}
 .shopping-list-card .shopping-list-panel{margin-top:10px;padding:0;border:0;box-shadow:none}
 .shopping-list-card .shopping-item:first-child{border-top:1px solid #f1f3f5}
 .shopping-list-card-empty{grid-column:1/-1;padding:18px 12px;color:var(--muted);font-size:11px;text-align:center}
 .shopping-list-panel{padding:0}
-.shopping-table{width:100%;overflow-x:auto}
+.shopping-table{width:100%;overflow-x:hidden}
 .shopping-table-grid{display:grid;grid-template-columns:34px minmax(92px,1.3fr) minmax(42px,.35fr) minmax(65px,.55fr) minmax(72px,.65fr) minmax(82px,.75fr) 30px;align-items:center;min-width:0;width:100%}
 .shopping-table-head{padding:7px 3px;border-bottom:1px solid var(--line);color:#8792a1;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.2px}
 .shopping-table-head:nth-child(3),.shopping-table-head:nth-child(4),.shopping-table-head:nth-child(5),.shopping-table-head:nth-child(6),.shopping-table-head:nth-child(7){text-align:center}
@@ -420,6 +423,18 @@ tbody tr:last-child td{border-bottom:0}
 .notify-button.is-enabled:hover{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
 @media(max-width:1050px){.app{grid-template-columns:205px 1fr}.cards{grid-template-columns:repeat(2,1fr)}main{padding:24px 20px}.grid-main{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
+ .shopping-table-grid,.shopping-item{grid-template-columns:26px minmax(60px,1fr) 32px 44px 50px 54px 24px!important}
+ .shopping-table-grid{min-width:0;width:100%}
+ .shopping-table-head{padding:7px 2px;font-size:7px;letter-spacing:0}
+ .shopping-item>*{padding:7px 2px}
+ .shopping-item-name{font-size:11px}
+ .shopping-item-value{font-size:10px}
+ .shopping-status{padding:3px 4px;font-size:7px}
+ .shopping-item-switch .switch-control{width:28px;height:17px}
+ .shopping-item-switch .switch-track{width:28px;height:17px}
+ .shopping-item-switch .switch-track::after{width:11px;height:11px}
+ .shopping-item-switch .switch-control input:checked+.switch-track::after{transform:translateX(11px)}
+ .shopping-item-delete{width:24px;height:24px;font-size:13px}
  input:not([type="checkbox"]):not([type="hidden"]),textarea{font-size:16px!important}
  .modal-backdrop{padding:9px}
  .modal{max-height:calc(var(--visual-viewport-height,100dvh) - 18px)}
@@ -443,7 +458,8 @@ tbody tr:last-child td{border-bottom:0}
  #reportComparisonTable th,#reportComparisonTable td{padding:7px 3px}
  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:5;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
  .mobile-nav button{border:0;background:transparent;color:#7b8798;font-size:9px;display:grid;justify-items:center;gap:3px;min-width:48px}
- .mobile-nav button span{font-size:18px}.mobile-nav button.active{color:var(--green);font-weight:800}
+ .mobile-nav button>span:first-child{display:flex;align-items:center;justify-content:center;height:21px;font-size:18px;line-height:1}
+ .mobile-nav button.active{color:var(--green);font-weight:800}
  .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
  .calendar-grid{gap:3px}.calendar-grid div{padding:8px 1px;font-size:10px}
  .category-row{grid-template-columns:90px 1fr 78px}
@@ -550,7 +566,7 @@ tbody tr:last-child td{border-bottom:0}
       <button class="active" data-page="inicio"><span class="ico">⌂</span>Início</button>
       <button data-page="contas"><span class="ico">▤</span>Contas</button>
       <button data-page="tarefas"><span class="ico">☑</span>Tarefas</button>
-      <button data-page="compras"><span class="ico">🛒</span>Compras</button>
+      <button data-page="compras"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 10H5L3 9Z"/><path d="M7 9l4-6M17 9l-4-6M5 13h14M7 9l1 10M17 9l-1 10M12 9v10"/></svg></span>Compras</button>
       <button data-page="calendario"><span class="ico">▦</span>Calendário</button>
       <button data-page="emprestimos"><span class="ico">↔</span>Emprést.</button>
       <button data-page="relatorios"><span class="ico">◷</span>Relatórios</button>
@@ -650,7 +666,7 @@ tbody tr:last-child td{border-bottom:0}
 </div>
 
 <nav class="mobile-nav" id="mobileNav">
-  <button class="active" data-page="inicio"><span>⌂</span>Início</button><button data-page="contas"><span>▤</span>Contas</button><button data-page="tarefas"><span>☑</span>Tarefas</button><button data-page="compras"><span>🛒</span>Compras</button><button data-page="calendario"><span>▦</span>Agenda</button><button data-page="emprestimos"><span>↔</span>Emprést.</button><button data-page="relatorios"><span>◷</span>Relatórios</button>
+  <button class="active" data-page="inicio"><span>⌂</span>Início</button><button data-page="contas"><span>▤</span>Contas</button><button data-page="tarefas"><span>☑</span>Tarefas</button><button data-page="compras"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 10H5L3 9Z"/><path d="M7 9l4-6M17 9l-4-6M5 13h14M7 9l1 10M17 9l-1 10M12 9v10"/></svg></span>Compras</button><button data-page="calendario"><span>▦</span>Agenda</button><button data-page="emprestimos"><span>↔</span>Emprést.</button><button data-page="relatorios"><span>◷</span>Relatórios</button>
 </nav>
 
 <div class="modal-backdrop" id="shoppingListModal">
@@ -676,7 +692,6 @@ tbody tr:last-child td{border-bottom:0}
     <div class="field full"><label for="shoppingItemStatus">Status</label><select id="shoppingItemStatus" required><option value="URGENTE">Urgente</option><option value="ESSENCIAL">Essencial</option><option value="NEUTRO" selected>Neutro</option></select></div>
     <div class="field full" id="shoppingItemDueDateField" hidden><label for="shoppingItemDueDate">Data limite para compra</label><input id="shoppingItemDueDate" type="date"></div>
     <div class="field full" id="shoppingItemCreatedByField" hidden><label>Incluído por</label><p class="profile-value" id="shoppingItemCreatedBy"></p></div>
-    <div class="field full" id="shoppingItemCreatedAtField" hidden><label>Data de registro</label><p class="profile-value" id="shoppingItemCreatedAt"></p></div>
    </div>
    <div class="modal-actions"><button class="btn danger" id="deleteShoppingItemButton" type="button" hidden>Excluir item</button><button class="btn outline" type="button" onclick="closeModal('shoppingItemModal')">Cancelar</button><button class="btn" id="saveShoppingItemButton" type="submit">Salvar item</button></div>
   </form>
@@ -687,7 +702,7 @@ tbody tr:last-child td{border-bottom:0}
  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="shoppingShareModalTitle">
   <div class="modal-head"><h2 id="shoppingShareModalTitle">Compartilhar lista</h2><button class="close" type="button" onclick="closeModal('shoppingShareModal',true)" aria-label="Fechar">×</button></div>
   <form id="shoppingShareForm">
-   <div class="field"><label for="shoppingShareEmail">E-mail da pessoa</label><input id="shoppingShareEmail" type="email" autocomplete="email" required placeholder="nome@example.com"></div>
+   <div class="field"><label for="shoppingShareEmail">E-mail da pessoa</label><input id="shoppingShareEmail" type="email" autocomplete="email" list="shoppingShareContacts" required placeholder="nome@example.com"><datalist id="shoppingShareContacts"></datalist></div>
    <p class="field-hint">A pessoa precisa ter uma conta confirmada no FFinance. Ela poderá adicionar, editar, excluir e finalizar itens desta lista.</p>
    <div class="modal-actions"><button class="btn outline" type="button" onclick="closeModal('shoppingShareModal',true)">Cancelar</button><button class="btn" id="saveShoppingShareButton" type="submit">Compartilhar</button></div>
   </form>
@@ -1401,6 +1416,11 @@ async function loadShoppingData(){
 function shoppingStatusLabel(status){
  return status==='URGENTE'?'Urgente':status==='ESSENCIAL'?'Essencial':'Neutro';
 }
+function formatShoppingDueDate(value){
+ if(!value)return '—';
+ const [year,month,day]=value.split('-');
+ return year&&month&&day?`${day}/${month}`:'—';
+}
 function renderShopping(){
  const container=$('shoppingListsContainer');
  container.innerHTML=shoppingLists.map(list=>{
@@ -1410,8 +1430,9 @@ function renderShopping(){
   const status=ownerIsCurrentUser
    ?ownerMember?`Compartilhada com ${ownerMember.display_name||ownerMember.email}`:'Lista privada.'
    :member?`Lista compartilhada por ${member.owner_display_name||member.email}.`:'';
+  const statusOrder={URGENTE:0,ESSENCIAL:1,NEUTRO:2};
   const items=shoppingItems.filter(item=>item.listId===list.id&&(shoppingFilter==='Todas'||item.status===shoppingFilter))
-   .sort((a,b)=>Number(a.completed)-Number(b.completed)||({URGENTE:0,ESSENCIAL:1,NEUTRO:2}[a.status]??3)-({URGENTE:0,ESSENCIAL:1,NEUTRO:2}[b.status]??3)||b.createdAt.localeCompare(a.createdAt));
+   .sort((a,b)=>(statusOrder[a.status]??2)-(statusOrder[b.status]??2)||Number(a.completed)-Number(b.completed)||b.createdAt.localeCompare(a.createdAt));
   const itemsHTML=items.map(item=>`
    <article class="shopping-item ${item.completed?'completed':''}" data-shopping-item="${escapeHTML(item.id)}">
     <div class="shopping-item-switch"><label class="switch-control"><input type="checkbox" data-shopping-finalize="${escapeHTML(item.id)}" aria-label="${item.completed?'Retomar':'Concluir'} ${escapeHTML(item.name)}" ${item.completed?'checked':''}><span class="switch-track" aria-hidden="true"></span></label></div>
@@ -1419,7 +1440,7 @@ function renderShopping(){
     <div class="shopping-item-value">${escapeHTML(item.quantity)}</div>
     <div class="shopping-item-value">${escapeHTML(item.unit)}</div>
     <div class="shopping-item-status"><span class="shopping-status ${item.status.toLocaleLowerCase('pt-BR')}">${escapeHTML(shoppingStatusLabel(item.status))}</span></div>
-    <div class="shopping-item-value">${item.dueDate?escapeHTML(fmtDate(item.dueDate)):'—'}</div>
+    <div class="shopping-item-value">${escapeHTML(formatShoppingDueDate(item.dueDate))}</div>
     <button type="button" class="shopping-item-delete" data-shopping-delete="${escapeHTML(item.id)}" aria-label="Excluir ${escapeHTML(item.name)}" title="Excluir">×</button>
    </article>`).join('');
   return `<article class="shopping-list-card" data-shopping-list="${escapeHTML(list.id)}">
@@ -3052,8 +3073,6 @@ function openShoppingItemModal(id=null,listId=activeShoppingListId){
  $('deleteShoppingItemButton').hidden=!item;
  $('shoppingItemCreatedByField').hidden=!item;
  $('shoppingItemCreatedBy').textContent=item?.createdByName||'';
- $('shoppingItemCreatedAtField').hidden=!item;
- $('shoppingItemCreatedAt').textContent=item?.createdAt?formatUserDate(item.createdAt):'';
  updateShoppingDueDateField();
  captureModalFormState('shoppingItemModal');
  $('shoppingItemModal').classList.add('show');
@@ -3125,6 +3144,11 @@ function openShoppingShareModal(listId=activeShoppingListId){
  if(!list||list.ownerId!==currentUser?.id)return;
  $('shoppingShareModal').dataset.listId=listId;
  $('shoppingShareForm').reset();$('saveShoppingShareButton').disabled=false;$('shoppingShareModal').classList.add('show');
+ const loadContacts=async()=>{
+  try{await loadSavedTaskContacts()}catch(error){reportError('Não foi possível carregar contatos salvos',error)}
+  $('shoppingShareContacts').innerHTML=savedTaskContacts.map(contact=>`<option value="${escapeHTML(contact.email)}">${escapeHTML(contact.display_name)}</option>`).join('');
+ };
+ void loadContacts();
  requestAnimationFrame(()=>{$('shoppingShareEmail').focus()});
 }
 async function shareShoppingList(event){
