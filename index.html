@@ -134,6 +134,47 @@ main{padding:28px 30px 50px;min-width:0;max-width:1600px;width:100%;margin:auto}
 .legend{display:flex;justify-content:center;gap:18px;font-size:10px;color:#697589;margin-top:7px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .task-list{display:grid;gap:0}
+.shopping-list-status{margin:-4px 0 14px;color:#687589;font-size:11px}
+.shopping-list-card{min-width:0;margin-bottom:12px;padding:12px;border:1px solid #edf0f3;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.shopping-list-card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:#f3faf6}
+.shopping-list-card-heading{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.shopping-list-card-title{min-width:0;font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.shopping-list-card-status{color:#687589;font-size:10px;font-style:italic}
+.shopping-list-card-actions{display:flex;align-items:center;gap:6px;flex:none}
+.shopping-list-card-actions button{border:0;border-radius:8px;padding:7px 10px;background:#fff;color:var(--green-dark);font-size:10px;font-weight:700;cursor:pointer}
+.shopping-list-card-actions button:hover,.shopping-list-card-actions button:focus-visible{background:var(--green-soft);outline:none}
+.shopping-list-card .shopping-list-panel{margin-top:10px;padding:0;border:0;box-shadow:none}
+.shopping-list-card .shopping-item:first-child{border-top:1px solid #f1f3f5}
+.shopping-list-card-empty{grid-column:1/-1;padding:18px 12px;color:var(--muted);font-size:11px;text-align:center}
+.shopping-list-panel{padding:0}
+.shopping-table{width:100%;overflow-x:auto}
+.shopping-table-grid{display:grid;grid-template-columns:34px minmax(92px,1.3fr) minmax(42px,.35fr) minmax(65px,.55fr) minmax(72px,.65fr) minmax(82px,.75fr) 30px;align-items:center;min-width:0;width:100%}
+.shopping-table-head{padding:7px 3px;border-bottom:1px solid var(--line);color:#8792a1;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.2px}
+.shopping-table-head:nth-child(3),.shopping-table-head:nth-child(4),.shopping-table-head:nth-child(5),.shopping-table-head:nth-child(6),.shopping-table-head:nth-child(7){text-align:center}
+.shopping-table-head:first-child{align-self:stretch}
+.shopping-table-head-action{align-self:stretch}
+.shopping-item{position:relative;display:grid;grid-template-columns:34px minmax(92px,1.3fr) minmax(42px,.35fr) minmax(65px,.55fr) minmax(72px,.65fr) minmax(82px,.75fr) 30px;grid-column:1/-1;align-items:center;min-width:0;width:100%}
+.shopping-item>*{padding:8px 3px;min-width:0}
+.shopping-item:not(:last-child)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#f1f3f5;z-index:2}
+.shopping-item.completed>*{background:#f8fafb}
+.shopping-item.completed .shopping-item-name{text-decoration:line-through;color:#8b96a5}
+.shopping-item-clickable{cursor:pointer}
+.shopping-item-clickable:focus-visible{outline:2px solid #72d5a3;outline-offset:-2px}
+.shopping-item-switch{display:flex;align-items:center;justify-content:center;padding:8px 2px!important}
+.shopping-item-switch .switch-control{width:30px;height:18px}
+.shopping-item-switch .switch-track{width:30px;height:18px}
+.shopping-item-switch .switch-track::after{width:12px;height:12px}
+.shopping-item-switch .switch-control input:checked+.switch-track::after{transform:translateX(12px)}
+.shopping-item-value{font-size:11px;color:#566276;overflow-wrap:anywhere}
+.shopping-item-value:nth-child(3),.shopping-item-value:nth-child(4),.shopping-item-value:nth-child(6){text-align:center}
+.shopping-item-status{display:flex;align-items:center;justify-content:center;padding:8px 2px!important;text-align:center}
+.shopping-item-name{display:block;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.shopping-item-delete{display:grid;place-items:center;justify-self:center;align-self:center;width:26px;height:26px;padding:0;margin:0;border:0;border-radius:8px;background:#f2f5f7;color:#c13b50;font-size:14px;cursor:pointer}
+.shopping-item-delete:hover,.shopping-item-delete:focus-visible{background:#ffe1e6;outline:none}
+.shopping-status{padding:4px 5px;border-radius:999px;font-size:8px;font-weight:800;text-transform:uppercase}
+.shopping-status.urgente{background:#fee5ea;color:#c13b50}
+.shopping-status.essencial{background:#fff2d6;color:#a66b10}
+.shopping-status.neutro{background:#edf1f5;color:#667386}
 .task-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0f2f4;font-size:12px}
 .task-row:last-child{border-bottom:0}
 .task-row input{accent-color:var(--green);width:17px;height:17px}
@@ -468,6 +509,10 @@ tbody tr:last-child td{border-bottom:0}
  #page-emprestimos .loan-contract-toggle{font-size:12px}
  #page-emprestimos .loan-installment-row td:first-child{text-align:center}
  #page-emprestimos .loan-installment-row td:nth-child(2),#page-emprestimos .loan-installment-row td:nth-child(3){font-size:12px}
+ .shopping-list-card{padding:9px 7px}
+ .shopping-list-card-header{gap:7px;padding:9px}
+ .shopping-list-card-actions{gap:4px}
+ .shopping-list-card-actions button{padding:7px 8px;font-size:9px}
  #page-emprestimos .loan-status{padding:4px 5px;font-size:10px;white-space:normal}
  #page-emprestimos .loan-date-full{display:none}
  #page-emprestimos .loan-date-compact{display:inline}
@@ -505,6 +550,7 @@ tbody tr:last-child td{border-bottom:0}
       <button class="active" data-page="inicio"><span class="ico">⌂</span>Início</button>
       <button data-page="contas"><span class="ico">▤</span>Contas</button>
       <button data-page="tarefas"><span class="ico">☑</span>Tarefas</button>
+      <button data-page="compras"><span class="ico">🛒</span>Compras</button>
       <button data-page="calendario"><span class="ico">▦</span>Calendário</button>
       <button data-page="emprestimos"><span class="ico">↔</span>Emprést.</button>
       <button data-page="relatorios"><span class="ico">◷</span>Relatórios</button>
@@ -555,6 +601,13 @@ tbody tr:last-child td{border-bottom:0}
       <div class="panel" id="tasksList"></div>
     </section>
 
+    <section class="page" id="page-compras">
+      <div class="section-toolbar"><h2>Minhas Listas de Compras</h2><div class="toolbar-actions"><button class="btn" id="createShoppingListButton" type="button">＋ Criar lista</button></div></div>
+      <div class="filters" id="shoppingFilters"><button class="filter active" data-shopping-filter="Todas">Todas</button><button class="filter" data-shopping-filter="URGENTE">Urgente</button><button class="filter" data-shopping-filter="ESSENCIAL">Essencial</button><button class="filter" data-shopping-filter="NEUTRO">Neutro</button></div>
+      <div id="shoppingListsContainer"></div>
+      <div id="shoppingListsEmpty" class="empty" hidden>Crie uma lista para começar.</div>
+    </section>
+
     <section class="page" id="page-calendario">
       <div class="section-toolbar"><h2>Calendário</h2><button class="btn" onclick="openTaskModal()">＋ Planejar</button></div>
       <div class="panel">
@@ -597,8 +650,49 @@ tbody tr:last-child td{border-bottom:0}
 </div>
 
 <nav class="mobile-nav" id="mobileNav">
-  <button class="active" data-page="inicio"><span>⌂</span>Início</button><button data-page="contas"><span>▤</span>Contas</button><button data-page="tarefas"><span>☑</span>Tarefas</button><button data-page="calendario"><span>▦</span>Agenda</button><button data-page="emprestimos"><span>↔</span>Emprést.</button><button data-page="relatorios"><span>◷</span>Relatórios</button>
+  <button class="active" data-page="inicio"><span>⌂</span>Início</button><button data-page="contas"><span>▤</span>Contas</button><button data-page="tarefas"><span>☑</span>Tarefas</button><button data-page="compras"><span>🛒</span>Compras</button><button data-page="calendario"><span>▦</span>Agenda</button><button data-page="emprestimos"><span>↔</span>Emprést.</button><button data-page="relatorios"><span>◷</span>Relatórios</button>
 </nav>
+
+<div class="modal-backdrop" id="shoppingListModal">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="shoppingListModalTitle">
+  <div class="modal-head"><h2 id="shoppingListModalTitle">Criar lista</h2><button class="close" type="button" onclick="closeModal('shoppingListModal',true)" aria-label="Fechar">×</button></div>
+  <form id="shoppingListForm">
+   <div class="field"><label for="shoppingListName">Nome da lista</label><input id="shoppingListName" maxlength="80" required placeholder="Ex.: Compras da casa"></div>
+   <p class="field-hint">Depois de criar, você poderá compartilhar esta lista com uma pessoa.</p>
+   <div class="modal-actions"><button class="btn outline" type="button" onclick="closeModal('shoppingListModal',true)">Cancelar</button><button class="btn" id="saveShoppingListButton" type="submit">Criar lista</button></div>
+  </form>
+ </section>
+</div>
+
+<div class="modal-backdrop" id="shoppingItemModal">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="shoppingItemModalTitle">
+  <div class="modal-head"><h2 id="shoppingItemModalTitle">Adicionar item</h2><button class="close" type="button" onclick="closeModal('shoppingItemModal')" aria-label="Fechar">×</button></div>
+  <form id="shoppingItemForm">
+   <input id="shoppingItemId" type="hidden">
+   <div class="form-grid">
+    <div class="field full"><label for="shoppingItemName">Nome do item</label><input id="shoppingItemName" maxlength="120" required placeholder="Ex.: Arroz"></div>
+    <div class="field"><label for="shoppingItemQuantity">QNTD</label><input id="shoppingItemQuantity" type="number" min="0.01" step="0.01" required placeholder="2"></div>
+    <div class="field"><label for="shoppingItemUnit">MEDIDA</label><input id="shoppingItemUnit" type="text" maxlength="40" required placeholder="Ex.: 500g"></div>
+    <div class="field full"><label for="shoppingItemStatus">Status</label><select id="shoppingItemStatus" required><option value="URGENTE">Urgente</option><option value="ESSENCIAL">Essencial</option><option value="NEUTRO" selected>Neutro</option></select></div>
+    <div class="field full" id="shoppingItemDueDateField" hidden><label for="shoppingItemDueDate">Data limite para compra</label><input id="shoppingItemDueDate" type="date"></div>
+    <div class="field full" id="shoppingItemCreatedByField" hidden><label>Incluído por</label><p class="profile-value" id="shoppingItemCreatedBy"></p></div>
+    <div class="field full" id="shoppingItemCreatedAtField" hidden><label>Data de registro</label><p class="profile-value" id="shoppingItemCreatedAt"></p></div>
+   </div>
+   <div class="modal-actions"><button class="btn danger" id="deleteShoppingItemButton" type="button" hidden>Excluir item</button><button class="btn outline" type="button" onclick="closeModal('shoppingItemModal')">Cancelar</button><button class="btn" id="saveShoppingItemButton" type="submit">Salvar item</button></div>
+  </form>
+ </section>
+</div>
+
+<div class="modal-backdrop" id="shoppingShareModal">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="shoppingShareModalTitle">
+  <div class="modal-head"><h2 id="shoppingShareModalTitle">Compartilhar lista</h2><button class="close" type="button" onclick="closeModal('shoppingShareModal',true)" aria-label="Fechar">×</button></div>
+  <form id="shoppingShareForm">
+   <div class="field"><label for="shoppingShareEmail">E-mail da pessoa</label><input id="shoppingShareEmail" type="email" autocomplete="email" required placeholder="nome@example.com"></div>
+   <p class="field-hint">A pessoa precisa ter uma conta confirmada no FFinance. Ela poderá adicionar, editar, excluir e finalizar itens desta lista.</p>
+   <div class="modal-actions"><button class="btn outline" type="button" onclick="closeModal('shoppingShareModal',true)">Cancelar</button><button class="btn" id="saveShoppingShareButton" type="submit">Compartilhar</button></div>
+  </form>
+ </section>
+</div>
 
 <div class="modal-backdrop" id="loanModal">
  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="loanModalTitle">
@@ -793,6 +887,7 @@ tbody tr:last-child td{border-bottom:0}
      <div class="profile-section-options">
      <label class="field checkbox-label switch-field"><span>Contas</span><input type="checkbox" data-visible-section="contas" checked><span class="switch-track" aria-hidden="true"></span></label>
      <label class="field checkbox-label switch-field"><span>Tarefas</span><input type="checkbox" data-visible-section="tarefas" checked><span class="switch-track" aria-hidden="true"></span></label>
+     <label class="field checkbox-label switch-field"><span>Compras</span><input type="checkbox" data-visible-section="compras" checked><span class="switch-track" aria-hidden="true"></span></label>
      <label class="field checkbox-label switch-field"><span>Agenda</span><input type="checkbox" data-visible-section="calendario" checked><span class="switch-track" aria-hidden="true"></span></label>
      <label class="field checkbox-label switch-field"><span>Empréstimos</span><input type="checkbox" data-visible-section="emprestimos" checked><span class="switch-track" aria-hidden="true"></span></label>
      <label class="field checkbox-label switch-field"><span>Relatórios</span><input type="checkbox" data-visible-section="relatorios" checked><span class="switch-track" aria-hidden="true"></span></label>
@@ -843,10 +938,11 @@ function formatBRDateInput(value){
  return digits.length>4?`${digits.slice(0,2)}/${digits.slice(2,4)}/${digits.slice(4)}`:digits.length>2?`${digits.slice(0,2)}/${digits.slice(2)}`:digits;
 }
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let accounts=[],tasks=[],loans=[],loanLoadError=null,currentUser=null,authMode='signin',passwordRecovery=false,pendingDeleteAccountId=null,selectedAccountActionId=null,selectedLoanInstallmentId=null,selectedLoanContractId=null;
-let sharedTaskNotifications=[],savedTaskContacts=[],selectedTaskParticipant=null,taskContactPromptResolver=null,taskEditScopeResolver=null;
+let accounts=[],tasks=[],loans=[],shoppingLists=[],shoppingItems=[],shoppingMembers=[],loanLoadError=null,currentUser=null,authMode='signin',passwordRecovery=false,pendingDeleteAccountId=null,selectedAccountActionId=null,selectedLoanInstallmentId=null,selectedLoanContractId=null;
+let sharedTaskNotifications=[],sharedShoppingNotifications=[],savedTaskContacts=[],selectedTaskParticipant=null,taskContactPromptResolver=null,taskEditScopeResolver=null;
+let activeShoppingListId=null,shoppingListOwnerId=null,shoppingFilter='Todas';
 let registeredUsersRequestId=0;
-const configurablePages=['contas','tarefas','calendario','emprestimos','relatorios'];
+const configurablePages=['contas','tarefas','compras','calendario','emprestimos','relatorios'];
 const expandedLoanIds=new Set(),expandedTaskMonths=new Set();
 let accountFilter='Todas',accountMonthFilter=monthISO(),accountNameFilter='',accountDashboardFilter=null,taskFilter='Todas',taskMonthFilter='next6',dashPeriod='sixMonths',dashAccountFilter='',reportPeriod='month';
 let expandedAccountMonthYear=null,expandedTaskMonthYear=null;
@@ -937,13 +1033,14 @@ async function sendServiceWorkerMessage(type){
 async function refreshNotificationBadge(){
  if(!currentUser){setNotificationBadge(false);return}
  await loadSharedTaskNotifications();
+ const hasUnread=[...sharedTaskNotifications,...sharedShoppingNotifications].some(notification=>!notification.read_at);
  if($('pushNotificationsButton').dataset.active!=='true'){
-  setNotificationBadge(sharedTaskNotifications.some(notification=>!notification.read_at));return;
+  setNotificationBadge(hasUnread);return;
  }
- setNotificationBadge(sharedTaskNotifications.some(notification=>!notification.read_at));
+ setNotificationBadge(hasUnread);
  const result=await sendServiceWorkerMessage('get-notification-state');
  if(result?.type==='notification-state'){
-  setNotificationBadge(result.hasUnread||sharedTaskNotifications.some(notification=>!notification.read_at));
+  setNotificationBadge(result.hasUnread||hasUnread);
   renderNotificationHistory(result.notifications||[]);
  }
 }
@@ -955,6 +1052,13 @@ async function markNotificationsRead(markLocalNotifications=$('notificationDot')
   const readAt=new Date().toISOString();
   sharedTaskNotifications=sharedTaskNotifications.map(notification=>notification.read_at?notification:{...notification,read_at:readAt});
  }
+  const unreadShopping=sharedShoppingNotifications.filter(notification=>!notification.read_at);
+  if(unreadShopping.length){
+   const {error}=await db.from('shopping_notifications').update({read_at:new Date().toISOString()}).in('id',unreadShopping.map(notification=>notification.id));
+   if(error)throw error;
+   const readAt=new Date().toISOString();
+   sharedShoppingNotifications=sharedShoppingNotifications.map(notification=>notification.read_at?notification:{...notification,read_at:readAt});
+  }
  if(markLocalNotifications){
   const result=await sendServiceWorkerMessage('mark-notifications-read');
   if(result?.type!=='notifications-read')throw new Error('Não foi possível marcar as notificações como lidas.');
@@ -967,7 +1071,7 @@ function formatNotificationTime(value){
 }
 function renderNotificationHistory(notifications){
  const history=$('notificationHistory');
- const merged=[...sharedTaskNotifications.map(notification=>({
+ const merged=[...[...sharedTaskNotifications,...sharedShoppingNotifications].map(notification=>({
   title:notification.title,body:notification.body,timestamp:notification.created_at,tag:notification.tag
  })),...notifications];
  const unique=[...new Map(merged.map(notification=>[notification.tag||`${notification.title}-${notification.timestamp}`,notification])).values()];
@@ -975,9 +1079,14 @@ function renderNotificationHistory(notifications){
 }
 async function loadSharedTaskNotifications(){
  if(!currentUser)return;
- const {data,error}=await db.from('task_share_notifications').select('id,title,body,tag,created_at,read_at').eq('recipient_id',currentUser.id).order('created_at',{ascending:false}).limit(50);
- if(error)throw error;
- sharedTaskNotifications=data||[];
+ const [taskResult,shoppingResult]=await Promise.all([
+  db.from('task_share_notifications').select('id,title,body,tag,created_at,read_at').eq('recipient_id',currentUser.id).order('created_at',{ascending:false}).limit(50),
+  db.from('shopping_notifications').select('id,title,body,tag,created_at,read_at').eq('recipient_id',currentUser.id).order('created_at',{ascending:false}).limit(50)
+ ]);
+ if(taskResult.error)throw taskResult.error;
+ if(shoppingResult.error)throw shoppingResult.error;
+ sharedTaskNotifications=taskResult.data||[];
+ sharedShoppingNotifications=shoppingResult.data||[];
 }
 async function openNotificationPanel(){
  const panel=$('notificationPanel');
@@ -1257,6 +1366,72 @@ $('authForm').addEventListener('submit',async e=>{
 function toAccount(row){return {id:row.id,name:row.name,category:row.category,due:Number(row.due),value:Number(row.value),month:row.month,status:row.status,paidDate:row.paid_date||'',notes:row.notes||'',recurrenceId:row.recurrence_id||null}}
 function toTask(row,participants=[]){return {id:row.id,userId:row.user_id,name:row.name,date:row.task_date||'',month:row.month||row.task_date?.slice(0,7)||'',notify:Boolean(row.notify),showDateInTitle:Boolean(row.show_date_in_title),recurrenceId:row.recurrence_id||null,priority:['URGENTE','OBRIGATÓRIO','NEUTRO'].includes(row.priority)?row.priority:'NEUTRO',description:row.description||row.notes||'',notes:row.notes||'',done:Boolean(row.done),shared:participants.length>0,participants,subtasks:Array.isArray(row.subtasks)?row.subtasks.filter(item=>item&&typeof item.name==='string').map(item=>({id:typeof item.id==='string'?item.id:crypto.randomUUID(),name:item.name,done:Boolean(item.done)})):[]}}
 function toLoan(row){return {id:row.id,loanId:row.loan_id,userId:row.user_id,name:row.name,contractTotal:Number(row.contract_total),installmentCount:Number(row.installment_count),installmentNumber:Number(row.installment_number),installmentValue:Number(row.installment_value),referenceMonth:row.reference_month,dueDate:row.due_date,paymentDate:row.payment_date||'',paymentValue:Number(row.payment_value||0)}}
+function toShoppingList(row){return {id:row.id,ownerId:row.owner_id,name:row.name,createdAt:row.created_at||'',updatedAt:row.updated_at||''}}
+function toShoppingItem(row){return {id:row.id,listId:row.list_id,ownerId:row.owner_id,createdById:row.created_by_id,createdByName:row.created_by_display_name||'Usuário',name:row.name,unit:row.unit,quantity:Number(row.quantity),status:['URGENTE','ESSENCIAL','NEUTRO'].includes(row.status)?row.status:'NEUTRO',dueDate:row.due_date||'',completed:Boolean(row.completed),completedAt:row.completed_at||'',createdAt:row.created_at||'',updatedAt:row.updated_at||''}}
+async function invokeShoppingList(body){
+ const {data,error}=await db.functions.invoke('manage-shopping-list',{body});
+ if(error){
+  if(error.context instanceof Response){
+   const response=await error.context.clone().json();
+   if(typeof response?.error==='string')throw new Error(response.error);
+  }
+  throw error;
+ }
+ if(data?.error)throw new Error(data.error);
+ return data;
+}
+async function loadShoppingData(){
+ if(!currentUser)return;
+ const [listsResult,itemsResult,membersResult]=await Promise.all([
+  db.from('shopping_lists').select('*').order('created_at'),
+  db.from('shopping_items').select('*').order('created_at',{ascending:false}),
+  db.from('shopping_list_members').select('list_id,owner_id,participant_user_id,email,display_name,owner_display_name').order('created_at')
+ ]);
+ if(listsResult.error)throw listsResult.error;
+ if(itemsResult.error)throw itemsResult.error;
+ if(membersResult.error)throw membersResult.error;
+ shoppingLists=(listsResult.data||[]).map(toShoppingList);
+ shoppingItems=(itemsResult.data||[]).map(toShoppingItem);
+ shoppingMembers=membersResult.data||[];
+ if(!shoppingLists.some(list=>list.id===activeShoppingListId))activeShoppingListId=shoppingLists[0]?.id||null;
+ const activeList=shoppingLists.find(list=>list.id===activeShoppingListId);
+ shoppingListOwnerId=activeList?.ownerId||null;
+ renderShopping();
+}
+function shoppingStatusLabel(status){
+ return status==='URGENTE'?'Urgente':status==='ESSENCIAL'?'Essencial':'Neutro';
+}
+function renderShopping(){
+ const container=$('shoppingListsContainer');
+ container.innerHTML=shoppingLists.map(list=>{
+  const ownerIsCurrentUser=list.ownerId===currentUser?.id;
+  const member=shoppingMembers.find(item=>item.list_id===list.id&&item.participant_user_id===currentUser?.id);
+  const ownerMember=shoppingMembers.find(item=>item.list_id===list.id);
+  const status=ownerIsCurrentUser
+   ?ownerMember?`Compartilhada com ${ownerMember.display_name||ownerMember.email}`:'Lista privada.'
+   :member?`Lista compartilhada por ${member.owner_display_name||member.email}.`:'';
+  const items=shoppingItems.filter(item=>item.listId===list.id&&(shoppingFilter==='Todas'||item.status===shoppingFilter))
+   .sort((a,b)=>Number(a.completed)-Number(b.completed)||({URGENTE:0,ESSENCIAL:1,NEUTRO:2}[a.status]??3)-({URGENTE:0,ESSENCIAL:1,NEUTRO:2}[b.status]??3)||b.createdAt.localeCompare(a.createdAt));
+  const itemsHTML=items.map(item=>`
+   <article class="shopping-item ${item.completed?'completed':''}" data-shopping-item="${escapeHTML(item.id)}">
+    <div class="shopping-item-switch"><label class="switch-control"><input type="checkbox" data-shopping-finalize="${escapeHTML(item.id)}" aria-label="${item.completed?'Retomar':'Concluir'} ${escapeHTML(item.name)}" ${item.completed?'checked':''}><span class="switch-track" aria-hidden="true"></span></label></div>
+    <div class="shopping-item-clickable" data-shopping-edit="${escapeHTML(item.id)}" tabindex="0" role="button" aria-label="Editar ${escapeHTML(item.name)}"><strong class="shopping-item-name">${escapeHTML(item.name)}</strong></div>
+    <div class="shopping-item-value">${escapeHTML(item.quantity)}</div>
+    <div class="shopping-item-value">${escapeHTML(item.unit)}</div>
+    <div class="shopping-item-status"><span class="shopping-status ${item.status.toLocaleLowerCase('pt-BR')}">${escapeHTML(shoppingStatusLabel(item.status))}</span></div>
+    <div class="shopping-item-value">${item.dueDate?escapeHTML(fmtDate(item.dueDate)):'—'}</div>
+    <button type="button" class="shopping-item-delete" data-shopping-delete="${escapeHTML(item.id)}" aria-label="Excluir ${escapeHTML(item.name)}" title="Excluir">×</button>
+   </article>`).join('');
+  return `<article class="shopping-list-card" data-shopping-list="${escapeHTML(list.id)}">
+   <header class="shopping-list-card-header">
+    <div class="shopping-list-card-heading"><strong class="shopping-list-card-title">${escapeHTML(list.name)}</strong><span class="shopping-list-card-status">${escapeHTML(status)}</span></div>
+    <div class="shopping-list-card-actions">${ownerIsCurrentUser?`<button type="button" data-shopping-share="${escapeHTML(list.id)}">Compartilhar</button>`:''}<button type="button" data-shopping-add="${escapeHTML(list.id)}">＋ Item</button></div>
+   </header>
+   <div class="panel shopping-list-panel"><div class="shopping-table"><div class="shopping-table-grid"><div class="shopping-table-head"></div><div class="shopping-table-head">Produto</div><div class="shopping-table-head">QNTD</div><div class="shopping-table-head">MEDIDA</div><div class="shopping-table-head">Status</div><div class="shopping-table-head">Data limite</div><div class="shopping-table-head shopping-table-head-action"></div>${itemsHTML||'<div class="shopping-list-card-empty">Nenhum item nesta lista.</div>'}</div></div></div>
+  </article>`;
+ }).join('');
+ $('shoppingListsEmpty').hidden=shoppingLists.length>0;
+}
 function setUserDisplay(user){
  const displayName=user.user_metadata?.display_name?.trim()||'';
  $('greeting').textContent=`Olá${displayName?`, ${displayName}`:''}! 👋`;
@@ -1422,7 +1597,7 @@ async function handleAuthSession(event,session){
  const user=session?.user||null;
  if(!user){
   lastAccessTrackedAt=0;
-  currentUser=null;accounts=[];tasks=[];loans=[];loanLoadError=null;expandedLoanIds.clear();selectedLoanContractId=null;selectedLoanInstallmentId=null;
+  currentUser=null;accounts=[];tasks=[];loans=[];shoppingItems=[];shoppingMembers=[];shoppingListOwnerId=null;sharedTaskNotifications=[];sharedShoppingNotifications=[];loanLoadError=null;expandedLoanIds.clear();selectedLoanContractId=null;selectedLoanInstallmentId=null;
   setNotificationBadge(false);
   registeredUsersRequestId++;$('registeredUsersTable').replaceChildren();$('registeredUsersStatus').textContent='';$('registeredUsersStatus').hidden=true;showPage('inicio');
   $('appShell').classList.remove('ready');$('authGate').classList.add('show');$('userAvatar').textContent='MC';$('profileAvatarPreview').textContent='MC';$('pushNotificationsButton').hidden=true;closeModal('profileModal');
@@ -1441,6 +1616,7 @@ async function handleAuthSession(event,session){
  try{await loadProfilePhoto()}catch(error){reportError('Não foi possível carregar a foto do perfil',error)}
  showAuthFeedback('');
  try{await loadData()}catch(error){reportError('Não foi possível carregar os dados do Supabase',error)}
+ try{await loadShoppingData()}catch(error){reportError('Não foi possível carregar a lista de compras',error)}
 }
 db.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{void handleAuthSession(event,session)},0)});
 let lastAccessTrackedAt=0;
@@ -1740,6 +1916,8 @@ function closeModal(id,force=false){
  const protectedModalForms={
   taskModal:{formId:'taskForm',idField:'taskId',label:'tarefa'},
   accountModal:{formId:'accountForm',idField:'accountId',label:'conta'},
+  shoppingListModal:{formId:'shoppingListForm',label:'lista'},
+  shoppingItemModal:{formId:'shoppingItemForm',idField:'shoppingItemId',label:'item'},
   loanModal:{formId:'loanForm',label:'empréstimo'},
   loanContractModal:{formId:'loanContractForm',idField:'loanContractId',label:'contrato'},
   loanInstallmentModal:{formId:'loanInstallmentForm',idField:'loanInstallmentId',label:'parcela'}
@@ -2866,7 +3044,137 @@ function renderReports(){
  const allMonths=Array.from({length:12},(_,i)=>{const key=`${year}-${String(i+1).padStart(2,'0')}`,arr=accounts.filter(a=>a.month===key);return arr.reduce((s,a)=>s+a.value,0)});
  $('reportTable').innerHTML=rows.map(r=>{const i=Number(r.key.slice(5))-1,prev=i>0?allMonths[i-1]:0,pct=prev?((r.total-prev)/prev*100):null;return `<tr><td><strong>${r.label}</strong></td><td class="positive">${money(r.paid)}</td><td class="negative">${money(r.open)}</td><td>${pct===null?'—':`<span class="${pct>0?'negative':'positive'}">${pct>0?'+':''}${pct.toFixed(1).replace('.',',')}%</span>`}</td></tr>`}).join('');
 }
-function renderAll(){renderAccounts();renderLoans();renderTasks();renderDashboard();renderCalendar();renderReports();drawChart()}
+function openShoppingItemModal(id=null,listId=activeShoppingListId){
+ if(!listId){toast('Crie uma lista antes de adicionar itens.');return}
+ const item=id?shoppingItems.find(value=>value.id===id):null;
+ $('shoppingItemModal').dataset.listId=listId;
+ $('shoppingItemForm').reset();$('shoppingItemId').value=item?.id||'';$('shoppingItemName').value=item?.name||'';$('shoppingItemUnit').value=item?.unit||'';$('shoppingItemQuantity').value=item?.quantity||'1';$('shoppingItemStatus').value=item?.status||'NEUTRO';$('shoppingItemDueDate').value=item?.dueDate||'';$('shoppingItemModalTitle').textContent=item?'Editar item':'Adicionar item';$('saveShoppingItemButton').disabled=false;
+ $('deleteShoppingItemButton').hidden=!item;
+ $('shoppingItemCreatedByField').hidden=!item;
+ $('shoppingItemCreatedBy').textContent=item?.createdByName||'';
+ $('shoppingItemCreatedAtField').hidden=!item;
+ $('shoppingItemCreatedAt').textContent=item?.createdAt?formatUserDate(item.createdAt):'';
+ updateShoppingDueDateField();
+ captureModalFormState('shoppingItemModal');
+ $('shoppingItemModal').classList.add('show');
+ requestAnimationFrame(()=>{$('shoppingItemName').focus()});
+}
+async function saveShoppingItem(event){
+ event.preventDefault();
+ const id=$('shoppingItemId').value;
+ const name=sentenceCase($('shoppingItemName').value),unit=$('shoppingItemUnit').value,quantity=Number($('shoppingItemQuantity').value),status=$('shoppingItemStatus').value,dueDate=$('shoppingItemDueDate').value;
+ if(!name||!unit||!Number.isFinite(quantity)||quantity<=0||!['URGENTE','ESSENCIAL','NEUTRO'].includes(status)){
+  toast('Preencha nome, unidade, quantidade e status.');return;
+ }
+ if(status==='URGENTE'&&!dueDate){toast('Informe a data limite para itens urgentes.');return}
+ const button=$('saveShoppingItemButton');button.disabled=true;
+ try{
+  await invokeShoppingList({action:id?'update_item':'add_item',list_id:$('shoppingItemModal').dataset.listId,item_id:id||undefined,name,unit,quantity,status,due_date:status==='URGENTE'?dueDate:null});
+  await loadShoppingData();
+  closeModal('shoppingItemModal',true);
+  toast(id?'Item atualizado.':'Item adicionado.');
+ }catch(error){reportError('Não foi possível salvar o item',error)}
+ finally{button.disabled=false}
+}
+function updateShoppingDueDateField(){
+ const urgent=$('shoppingItemStatus').value==='URGENTE';
+ $('shoppingItemDueDateField').hidden=!urgent;
+ $('shoppingItemDueDate').required=urgent;
+ if(!urgent)$('shoppingItemDueDate').value='';
+}
+$('shoppingItemStatus').addEventListener('change',updateShoppingDueDateField);
+async function deleteShoppingItem(id){
+ const item=shoppingItems.find(value=>value.id===id);if(!item)return;
+ try{
+  await invokeShoppingList({action:'delete_item',list_id:item.listId,item_id:id});
+  await loadShoppingData();toast('Item excluído.');
+ }catch(error){reportError('Não foi possível excluir o item',error)}
+}
+$('deleteShoppingItemButton').addEventListener('click',async()=>{
+ const id=$('shoppingItemId').value;
+ if(!id)return;
+ await deleteShoppingItem(id);
+ closeModal('shoppingItemModal',true);
+});
+async function toggleShoppingItem(id,completed){
+ const item=shoppingItems.find(value=>value.id===id);if(!item)return;
+ try{
+  await invokeShoppingList({action:completed?'finalize_item':'reopen_item',list_id:item.listId,item_id:id});
+  await loadShoppingData();toast(completed?'Item finalizado.':'Item retomado como pendente.');
+ }catch(error){reportError('Não foi possível alterar o status do item',error)}
+}
+function openShoppingListModal(){
+ $('shoppingListForm').reset();$('saveShoppingListButton').disabled=false;$('shoppingListModal').classList.add('show');
+ requestAnimationFrame(()=>{$('shoppingListName').focus()});
+}
+async function createShoppingList(event){
+ event.preventDefault();
+ const name=sentenceCase($('shoppingListName').value),button=$('saveShoppingListButton');
+ if(!name)return;
+ button.disabled=true;
+ try{
+  const data=await invokeShoppingList({action:'create_list',name});
+  activeShoppingListId=data?.list?.id||null;
+  await loadShoppingData();
+  closeModal('shoppingListModal',true);toast('Lista criada.');
+ }catch(error){reportError('Não foi possível criar a lista',error)}
+ finally{button.disabled=false}
+}
+function openShoppingShareModal(listId=activeShoppingListId){
+ const list=shoppingLists.find(item=>item.id===listId);
+ if(!list||list.ownerId!==currentUser?.id)return;
+ $('shoppingShareModal').dataset.listId=listId;
+ $('shoppingShareForm').reset();$('saveShoppingShareButton').disabled=false;$('shoppingShareModal').classList.add('show');
+ requestAnimationFrame(()=>{$('shoppingShareEmail').focus()});
+}
+async function shareShoppingList(event){
+ event.preventDefault();
+ const email=$('shoppingShareEmail').value.trim().toLowerCase(),button=$('saveShoppingShareButton');
+ if(!email)return;
+ button.disabled=true;
+ try{
+  await invokeShoppingList({action:'share_shopping_list',list_id:$('shoppingShareModal').dataset.listId,email});
+  await loadShoppingData();
+  closeModal('shoppingShareModal',true);toast('Lista compartilhada.');
+ }catch(error){reportError('Não foi possível compartilhar a lista',error)}
+ finally{button.disabled=false}
+}
+$('shoppingListForm').addEventListener('submit',createShoppingList);
+$('createShoppingListButton').addEventListener('click',openShoppingListModal);
+$('shoppingItemForm').addEventListener('submit',saveShoppingItem);
+$('shoppingShareForm').addEventListener('submit',shareShoppingList);
+$('shoppingFilters').addEventListener('click',event=>{
+ const button=event.target.closest('[data-shopping-filter]');if(!button)return;
+ shoppingFilter=button.dataset.shoppingFilter;
+ $('shoppingFilters').querySelectorAll('[data-shopping-filter]').forEach(item=>item.classList.toggle('active',item===button));
+ renderShopping();
+});
+$('shoppingListsContainer').addEventListener('click',event=>{
+ const switchControl=event.target.closest('.shopping-item-switch');
+ if(switchControl)return;
+ const add=event.target.closest('[data-shopping-add]');
+ const share=event.target.closest('[data-shopping-share]');
+ const edit=event.target.closest('[data-shopping-edit]');
+ const remove=event.target.closest('[data-shopping-delete]');
+ const row=event.target.closest('[data-shopping-item]');
+ if(add)openShoppingItemModal(null,add.dataset.shoppingAdd);
+ else if(share)openShoppingShareModal(share.dataset.shoppingShare);
+ else if(edit)openShoppingItemModal(edit.dataset.shoppingEdit,shoppingItems.find(item=>item.id===edit.dataset.shoppingEdit)?.listId);
+ else if(remove)void deleteShoppingItem(remove.dataset.shoppingDelete);
+ else if(row)openShoppingItemModal(row.dataset.shoppingItem,shoppingItems.find(item=>item.id===row.dataset.shoppingItem)?.listId);
+});
+$('shoppingListsContainer').addEventListener('change',event=>{
+ const finalize=event.target.closest('[data-shopping-finalize]');
+ if(finalize)void toggleShoppingItem(finalize.dataset.shoppingFinalize,finalize.checked);
+});
+$('shoppingListsContainer').addEventListener('keydown',event=>{
+ if(event.key!=='Enter'&&event.key!==' ')return;
+ const edit=event.target.closest('[data-shopping-edit]');
+ if(!edit)return;
+ event.preventDefault();
+ openShoppingItemModal(edit.dataset.shoppingEdit,shoppingItems.find(item=>item.id===edit.dataset.shoppingEdit)?.listId);
+});
+function renderAll(){renderAccounts();renderLoans();renderTasks();renderShopping();renderDashboard();renderCalendar();renderReports();drawChart()}
 const titleCaseExceptions=new Set(['e','a','o','de','da','do','para','por','pra','no','na','em']);
 const titleCaseSelector='h1,h2,h3,h4,label:not(.task-subtask),button,th,option,.panel-head a,.text-link,.metric small';
 function sentenceCase(value){
