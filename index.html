@@ -52,14 +52,16 @@ main{padding:28px 30px 50px;min-width:0;max-width:1600px;width:100%;margin:auto}
 .avatar{width:38px;height:38px;min-width:38px;min-height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--green);color:#fff;font-size:12px;font-weight:800}
 .profile-trigger{position:relative;width:38px;height:38px;min-width:38px;flex:0 0 38px;padding:0;border:0;background:transparent;border-radius:50%;line-height:0;overflow:visible}
 .profile-trigger:focus-visible{outline:3px solid #72d5a3;outline-offset:3px}
+.profile-notice-anchor{position:relative;flex:none}
 .notification-wrap{position:relative}
 .notification-dot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#e53945;z-index:1}
 .notification-dot[hidden]{display:none}
 .notification-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:9;width:min(340px,calc(100vw - 28px));padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #17203324}
 .notification-panel[hidden]{display:none}
 .notification-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 9px;border-bottom:1px solid var(--line)}
-.notification-panel-head strong{font-size:12px}
-.notification-panel-head button{border:0;background:transparent;color:var(--green-dark);font-size:10px;font-weight:700}
+.notification-panel-setting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.notification-panel-head strong,.notification-panel-setting strong{font-size:12px}
+.notification-panel-head button,.notification-panel-setting button{border:0;background:transparent;color:var(--green-dark);font-size:10px;font-weight:700}
 .notification-history{display:grid;gap:7px;max-height:300px;overflow:auto;padding-top:8px}
 .notification-item{padding:9px;border-radius:9px;background:#f8fafb}
 .notification-item strong{display:block;color:var(--ink);font-size:11px}
@@ -151,12 +153,12 @@ main{padding:28px 30px 50px;min-width:0;max-width:1600px;width:100%;margin:auto}
 .shopping-list-card-empty{grid-column:1/-1;padding:18px 12px;color:var(--muted);font-size:11px;text-align:center}
 .shopping-list-panel{padding:0}
 .shopping-table{width:100%;overflow-x:hidden}
-.shopping-table-grid{display:grid;grid-template-columns:34px minmax(92px,1.3fr) minmax(42px,.35fr) minmax(65px,.55fr) minmax(72px,.65fr) minmax(82px,.75fr) 30px;align-items:center;min-width:0;width:100%}
+.shopping-table-grid{display:grid;grid-template-columns:30px minmax(75px,1.3fr) minmax(30px,.5fr) minmax(42px,.8fr) minmax(54px,1fr) minmax(42px,.7fr) 34px;align-items:center;min-width:0;width:100%}
 .shopping-table-head{padding:7px 3px;border-bottom:1px solid var(--line);color:#8792a1;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.2px}
 .shopping-table-head:nth-child(3),.shopping-table-head:nth-child(4),.shopping-table-head:nth-child(5),.shopping-table-head:nth-child(6),.shopping-table-head:nth-child(7){text-align:center}
 .shopping-table-head:first-child{align-self:stretch}
 .shopping-table-head-action{align-self:stretch}
-.shopping-item{position:relative;display:grid;grid-template-columns:34px minmax(92px,1.3fr) minmax(42px,.35fr) minmax(65px,.55fr) minmax(72px,.65fr) minmax(82px,.75fr) 30px;grid-column:1/-1;align-items:center;min-width:0;width:100%}
+.shopping-item{position:relative;display:grid;grid-template-columns:30px minmax(75px,1.3fr) minmax(30px,.5fr) minmax(42px,.8fr) minmax(54px,1fr) minmax(42px,.7fr) 34px;grid-column:1/-1;align-items:center;min-width:0;width:100%}
 .shopping-item>*{padding:8px 3px;min-width:0}
 .shopping-item:not(:last-child)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#f1f3f5;z-index:2}
 .shopping-item.completed>*{background:#f8fafb}
@@ -332,10 +334,18 @@ tbody tr:last-child td{border-bottom:0}
 .task-participant-person{line-height:1}
 .task-participant-plus{position:absolute;top:3px;right:3px;font-size:12px;font-weight:700;line-height:1}
 .task-participant-button[aria-pressed="true"]{border-color:#bfe8d0;background:#effaf3;color:#07834a}
-.shopping-list-card-actions .shopping-share-button{position:relative;display:grid;place-items:center;width:auto;height:auto;min-height:0;padding:7px 10px;border:0;border-radius:8px;background:#fff;color:#657184;font-size:10px}
+.shopping-list-card-actions .shopping-share-button{position:relative;display:grid;place-items:center;width:28px;height:28px;min-height:28px;padding:0;border:1px solid #edf0f3;border-radius:8px;background:#fff;color:#657184;font-size:10px}
 .shopping-share-button:hover,.shopping-share-button:focus-visible{border-color:#bfe8d0;background:#effaf3;color:#07834a;outline:none}
-.shopping-share-person{font-size:17px;line-height:1}
-.shopping-share-plus{position:absolute;top:3px;right:3px;font-size:12px;font-weight:700;line-height:1}
+.shopping-share-person{font-size:12px;line-height:1}
+.shopping-share-plus{position:absolute;top:-2px;right:-2px;display:flex;align-items:center;justify-content:center;width:11px;height:11px;padding:0;border:1px solid #fff;border-radius:50%;background:var(--green);color:#fff;font-size:8px;font-weight:700;line-height:1;text-align:center}
+#shoppingShareMembersField{margin-top:10px}
+.shopping-share-members{display:grid;gap:7px}
+.shopping-share-member{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#f8fafb}
+.shopping-share-member-details{display:grid;gap:2px;min-width:0}
+.shopping-share-member-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.shopping-share-member-email{color:var(--muted);font-size:10px;overflow-wrap:anywhere}
+.shopping-share-remove{flex:none;padding:7px 9px;border:0;border-radius:8px;background:var(--red-soft);color:#d94a61;font-size:10px;font-weight:700}
+.shopping-share-remove:hover,.shopping-share-remove:focus-visible{background:#ffe1e6;outline:none}
 .task-participant-popover{position:absolute;top:calc(100% + 9px);right:0;z-index:12;width:min(300px,calc(100vw - 54px));padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 12px 30px #17203324}
 .task-participant-popover[hidden]{display:none}
 .task-participant-popover label{display:block;margin-bottom:8px;color:#566276;font-size:11px;font-weight:700}
@@ -409,6 +419,20 @@ tbody tr:last-child td{border-bottom:0}
 .loan-installment-row td:first-child{text-align:left}
 .loan-date-compact{display:none}
 .mobile-nav{display:none}
+.due-notices{position:absolute;top:calc(100% + 10px);right:0;z-index:9;display:grid;gap:8px;width:min(360px,calc(100vw - 28px));max-height:calc(100dvh - 90px);overflow-y:auto;pointer-events:none}
+.due-notice{display:grid;grid-template-columns:22px minmax(0,1fr) 24px;align-items:center;gap:9px;padding:11px 12px;border:1px solid #ffd78a;border-left:4px solid #f59e0b;border-radius:12px;background:#fff8e6;color:var(--ink);box-shadow:0 12px 30px #b4530924;animation:due-notice-enter .45s cubic-bezier(.2,.8,.2,1) both;pointer-events:auto}
+.due-notice-task{border-color:#bfd3ff;border-left-color:#4b8edb;background:#eff4ff;box-shadow:0 12px 30px #315aa324}
+.due-notice.is-leaving{animation:due-notice-exit .45s ease-in both}
+.due-notice-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffe3a3;color:#8f4e00;font-size:14px;font-weight:800}
+.due-notice-task .due-notice-icon{background:#dbe8ff;color:#315a9e}
+.due-notice-content{display:grid;gap:3px;min-width:0}
+.due-notice-content strong{overflow-wrap:anywhere;font-size:12px}
+.due-notice-content small{color:#687589;font-size:10px;line-height:1.35}
+.due-notice button{width:24px;height:24px;padding:0;border:0;border-radius:7px;background:transparent;color:#7b8798;font-size:17px;line-height:1}
+.due-notice button:hover,.due-notice button:focus-visible{background:#f1f3f5;outline:none}
+@keyframes due-notice-enter{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:translateX(0)}}
+@keyframes due-notice-exit{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-110%)}}
+@media(prefers-reduced-motion:reduce){.due-notice,.due-notice.is-leaving{animation-duration:.01ms}}
 .toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:22px;background:#17243a;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;z-index:20}
 .toast.show{opacity:1;transform:translateY(0)}
 #appShell{display:none}
@@ -429,11 +453,11 @@ tbody tr:last-child td{border-bottom:0}
 .notify-button.is-enabled:hover{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
 @media(max-width:1050px){.app{grid-template-columns:205px 1fr}.cards{grid-template-columns:repeat(2,1fr)}main{padding:24px 20px}.grid-main{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
- .shopping-table-grid,.shopping-item{grid-template-columns:26px minmax(60px,1fr) 32px 44px 50px 54px 24px!important}
+ .shopping-table-grid,.shopping-item{grid-template-columns:28px minmax(58px,1.3fr) minmax(26px,.5fr) minmax(34px,.8fr) minmax(50px,1fr) minmax(36px,.7fr) 28px!important}
  .shopping-table-grid{min-width:0;width:100%}
  .shopping-table-head{padding:7px 2px;font-size:8px;letter-spacing:.2px}
  .shopping-item>*{padding:7px 2px}
- .shopping-item-action{padding:7px 2px!important}
+ .shopping-item-action{padding:7px 0!important}
  .shopping-item-name{font-size:12px}
  .shopping-item-value{font-size:11px}
  .shopping-status{padding:3px 4px;font-size:7px}
@@ -538,6 +562,7 @@ tbody tr:last-child td{border-bottom:0}
  .shopping-list-card-header{gap:7px;padding:9px}
  .shopping-list-card-actions{gap:4px}
  .shopping-list-card-actions button{padding:7px 8px;font-size:9px}
+ .shopping-item>*{padding-right:1px;padding-left:1px}
  #page-emprestimos .loan-status{padding:4px 5px;font-size:10px;white-space:normal}
  #page-emprestimos .loan-date-full{display:none}
  #page-emprestimos .loan-date-compact{display:inline}
@@ -586,7 +611,7 @@ tbody tr:last-child td{border-bottom:0}
   <main>
     <header class="topbar">
       <div class="hello"><div class="hello-heading"><img class="mobile-header-logo" src="./img/logo.png?v=3" alt=""><h1 id="greeting">Olá! 👋</h1></div><p>Acompanhe seus principais indicadores.</p></div>
-      <div class="top-actions"><div class="notification-wrap"><button class="btn outline notify-button" id="pushNotificationsButton" type="button" aria-label="Abrir notificações" title="Abrir notificações" aria-pressed="false"><span id="notificationIcon" aria-hidden="true">🔔</span><span class="notification-dot" id="notificationDot" aria-hidden="true" hidden></span></button><div class="notification-panel" id="notificationPanel" hidden><div class="notification-panel-head"><strong>Notificações recentes</strong><button id="notificationPermissionButton" type="button">Ativar avisos</button></div><div class="notification-history" id="notificationHistory"></div></div></div><button class="profile-trigger" id="profileTrigger" type="button" aria-label="Abrir meu perfil"><div class="avatar" id="userAvatar">MC</div></button></div>
+      <div class="top-actions"><div class="notification-wrap"><button class="btn outline notify-button" id="pushNotificationsButton" type="button" aria-label="Abrir notificações" title="Abrir notificações" aria-pressed="false"><span id="notificationIcon" aria-hidden="true">🔔</span><span class="notification-dot" id="notificationDot" aria-hidden="true" hidden></span></button><div class="notification-panel" id="notificationPanel" hidden><div class="notification-panel-head"><strong>Notificações recentes</strong><button id="notificationPermissionButton" type="button">Ativar avisos</button></div><div class="notification-panel-setting"><strong>Notificações internas</strong><button id="internalNotificationButton" type="button" aria-pressed="true">Desativar avisos</button></div><div class="notification-history" id="notificationHistory"></div></div></div><div class="profile-notice-anchor"><button class="profile-trigger" id="profileTrigger" type="button" aria-label="Abrir meu perfil"><div class="avatar" id="userAvatar">MC</div></button><div class="due-notices" id="dueNotices" aria-label="Avisos de vencimento" aria-live="polite"></div></div></div>
     </header>
 
     <section class="page active" id="page-inicio">
@@ -713,6 +738,7 @@ tbody tr:last-child td{border-bottom:0}
   <div class="modal-head"><h2 id="shoppingShareModalTitle">Compartilhar lista</h2><button class="close" type="button" onclick="closeModal('shoppingShareModal',true)" aria-label="Fechar">×</button></div>
   <form id="shoppingShareForm">
    <div class="field"><label for="shoppingShareEmail">E-mail da pessoa</label><input id="shoppingShareEmail" type="email" autocomplete="email" list="shoppingShareContacts" required placeholder="nome@example.com"><datalist id="shoppingShareContacts"></datalist></div>
+   <div class="field" id="shoppingShareMembersField" hidden><label>Pessoas com acesso à lista</label><div class="shopping-share-members" id="shoppingShareMembers"></div></div>
    <p class="field-hint">A pessoa precisa ter uma conta confirmada no FFinance. Ela poderá adicionar, editar, excluir e finalizar itens desta lista.</p>
    <div class="modal-actions"><button class="btn outline" type="button" onclick="closeModal('shoppingShareModal',true)">Cancelar</button><button class="btn" id="saveShoppingShareButton" type="submit">Compartilhar</button></div>
   </form>
@@ -964,6 +990,8 @@ function formatBRDateInput(value){
 }
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let accounts=[],tasks=[],loans=[],shoppingLists=[],shoppingItems=[],shoppingMembers=[],loanLoadError=null,currentUser=null,authMode='signin',passwordRecovery=false,pendingDeleteAccountId=null,selectedAccountActionId=null,selectedLoanInstallmentId=null,selectedLoanContractId=null;
+let dueNoticesShownForUser=null;
+let internalNotificationsEnabled=true;
 let sharedTaskNotifications=[],sharedShoppingNotifications=[],savedTaskContacts=[],selectedTaskParticipant=null,taskContactPromptResolver=null,taskEditScopeResolver=null;
 let activeShoppingListId=null,shoppingListOwnerId=null,shoppingFilter='Todas';
 let registeredUsersRequestId=0;
@@ -975,7 +1003,77 @@ let calendarDate=new Date();
 let profilePreviewObjectUrl=null;
 let profileCropImageObjectUrl=null,profileCropResultUrl=null,profileCropBlob=null;
 let cropImage=null,cropBaseScale=1,cropZoom=1,cropX=0,cropY=0,cropPointer=null;
+const dueNoticeTimers=new Map();
+const INTERNAL_NOTIFICATIONS_STORAGE_KEY='fffinance-internal-notifications';
 function toast(msg,duration=2200){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),duration)}
+function updateInternalNotificationsButton(){
+ const button=$('internalNotificationButton');
+ button.hidden=!currentUser;
+ button.textContent=internalNotificationsEnabled?'Desativar avisos':'Ativar avisos';
+ button.setAttribute('aria-pressed',String(internalNotificationsEnabled));
+}
+function loadInternalNotificationsPreference(userId){
+ try{internalNotificationsEnabled=localStorage.getItem(`${INTERNAL_NOTIFICATIONS_STORAGE_KEY}-${userId}`)!=='false'}
+ catch(error){internalNotificationsEnabled=true;reportError('Não foi possível carregar a preferência de notificações internas',error)}
+ updateInternalNotificationsButton();
+}
+function toggleInternalNotifications(){
+ if(!currentUser)return;
+ const enabled=!internalNotificationsEnabled;
+ try{localStorage.setItem(`${INTERNAL_NOTIFICATIONS_STORAGE_KEY}-${currentUser.id}`,String(enabled))}
+ catch(error){reportError('Não foi possível salvar a preferência de notificações internas',error);return}
+ internalNotificationsEnabled=enabled;
+ updateInternalNotificationsButton();
+ if(enabled){dueNoticesShownForUser=null;showDueNotices()}
+ else clearDueNotices();
+}
+function dismissDueNotice(notice){
+ if(!notice||notice.classList.contains('is-leaving'))return;
+ const timer=dueNoticeTimers.get(notice);
+ if(timer)clearTimeout(timer);
+ notice.classList.add('is-leaving');
+ setTimeout(()=>{notice.remove();dueNoticeTimers.delete(notice)},450);
+}
+function clearDueNotices(){
+ dueNoticeTimers.forEach(timer=>clearTimeout(timer));
+ dueNoticeTimers.clear();
+ $('dueNotices').replaceChildren();
+}
+function showDueNotices(){
+ if(!currentUser||!internalNotificationsEnabled||dueNoticesShownForUser===currentUser.id)return;
+ const container=$('dueNotices');
+ if(!container)return;
+ dueNoticesShownForUser=currentUser.id;
+ const today=parseDate(todayISO());
+ const dueNotifications=[
+  ...shoppingItems.filter(item=>{
+   if(item.completed||!item.dueDate)return false;
+   const dueDate=parseDate(item.dueDate);
+   return dueDate&&Math.round((dueDate-today)/86400000)<=3;
+  }).map(item=>({dueDate:item.dueDate,title:`Lista de Compras: ${item.name}`,ariaLabel:`Dispensar aviso de ${item.name}`})),
+  ...tasks.filter(task=>{
+   if(task.done||!task.date||!['URGENTE','OBRIGATÓRIO'].includes(task.priority))return false;
+   const dueDate=parseDate(task.date);
+   return dueDate&&Math.round((dueDate-today)/86400000)<=3;
+  }).map(task=>({kind:'task',dueDate:task.date,title:`Tarefa: ${task.name} ${task.priority==='URGENTE'?'URGENTE':'ESSENCIAL'}`,ariaLabel:`Dispensar aviso da tarefa ${task.name}`})),
+ ].sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+ dueNotifications.forEach((noticeData,index)=>{
+  const daysUntilDue=Math.round((parseDate(noticeData.dueDate)-today)/86400000);
+  const dueLabel=daysUntilDue<0?`Vencido há ${Math.abs(daysUntilDue)} dia${daysUntilDue===-1?'':'s'}`:daysUntilDue===0?'Vence hoje':`Vence em ${daysUntilDue} dia${daysUntilDue===1?'':'s'}`;
+  const notice=document.createElement('article');
+  notice.className=`due-notice${noticeData.kind==='task'?' due-notice-task':''}`;
+  notice.setAttribute('role','status');
+  notice.style.animationDelay=`${Math.min(index*120,600)}ms`;
+  notice.innerHTML=`<span class="due-notice-icon" aria-hidden="true">!</span><span class="due-notice-content"><strong>${escapeHTML(noticeData.title)}</strong><small>${escapeHTML(dueLabel)} · ${escapeHTML(fmtDate(noticeData.dueDate))}</small></span><button type="button" data-dismiss-due-notice aria-label="${escapeHTML(noticeData.ariaLabel)}">×</button>`;
+  container.append(notice);
+  dueNoticeTimers.set(notice,setTimeout(()=>dismissDueNotice(notice),6500+index*120));
+ });
+}
+$('dueNotices').addEventListener('click',event=>{
+ const button=event.target.closest('[data-dismiss-due-notice]');
+ if(button)dismissDueNotice(button.closest('.due-notice'));
+});
+$('internalNotificationButton').addEventListener('click',toggleInternalNotifications);
 function showAuthFeedback(message,isError=false){const el=$('authFeedback');el.textContent=message;el.style.color=isError?'var(--red)':'var(--green-dark)'}
 function reportError(action,error){console.error(action,error);toast(`${action}: ${error.message||'erro inesperado'}`,6000)}
 function base64UrlToBytes(value){
@@ -1428,6 +1526,7 @@ async function loadShoppingData(){
  const activeList=shoppingLists.find(list=>list.id===activeShoppingListId);
  shoppingListOwnerId=activeList?.ownerId||null;
  renderShopping();
+ showDueNotices();
 }
 function shoppingStatusLabel(status){
  return status==='URGENTE'?'Urgente':status==='ESSENCIAL'?'Essencial':'Neutro';
@@ -1444,7 +1543,7 @@ function renderShopping(){
   const member=shoppingMembers.find(item=>item.list_id===list.id&&item.participant_user_id===currentUser?.id);
   const ownerMember=shoppingMembers.find(item=>item.list_id===list.id);
   const status=ownerIsCurrentUser
-   ?ownerMember?`Compartilhada com ${ownerMember.display_name||ownerMember.email}`:'Lista privada.'
+   ?ownerMember?`+ ${ownerMember.display_name||ownerMember.email}`:'Lista privada.'
    :member?`Lista compartilhada por ${member.owner_display_name||member.email}.`:'';
   const statusOrder={URGENTE:0,ESSENCIAL:1,NEUTRO:2};
   const items=shoppingItems.filter(item=>item.listId===list.id&&(shoppingFilter==='Todas'||item.status===shoppingFilter))
@@ -1634,7 +1733,9 @@ async function handleAuthSession(event,session){
  const user=session?.user||null;
  if(!user){
   lastAccessTrackedAt=0;
+  dueNoticesShownForUser=null;clearDueNotices();
   currentUser=null;accounts=[];tasks=[];loans=[];shoppingItems=[];shoppingMembers=[];shoppingListOwnerId=null;sharedTaskNotifications=[];sharedShoppingNotifications=[];loanLoadError=null;expandedLoanIds.clear();selectedLoanContractId=null;selectedLoanInstallmentId=null;
+  internalNotificationsEnabled=true;updateInternalNotificationsButton();
   setNotificationBadge(false);
   registeredUsersRequestId++;$('registeredUsersTable').replaceChildren();$('registeredUsersStatus').textContent='';$('registeredUsersStatus').hidden=true;showPage('inicio');
   $('appShell').classList.remove('ready');$('authGate').classList.add('show');$('userAvatar').textContent='MC';$('profileAvatarPreview').textContent='MC';$('pushNotificationsButton').hidden=true;closeModal('profileModal');
@@ -1645,8 +1746,9 @@ async function handleAuthSession(event,session){
   return;
  }
  lastAccessTrackedAt=0;
+ dueNoticesShownForUser=null;clearDueNotices();
  setNotificationBadge(false);
- currentUser=user;registeredUsersRequestId++;$('registeredUsersTable').replaceChildren();$('registeredUsersStatus').textContent='';$('registeredUsersStatus').hidden=true;showPage('inicio');$('authGate').classList.remove('show');$('appShell').classList.add('ready');setUserDisplay(user);applyVisiblePages();
+ currentUser=user;loadInternalNotificationsPreference(user.id);registeredUsersRequestId++;$('registeredUsersTable').replaceChildren();$('registeredUsersStatus').textContent='';$('registeredUsersStatus').hidden=true;showPage('inicio');$('authGate').classList.remove('show');$('appShell').classList.add('ready');setUserDisplay(user);applyVisiblePages();
  try{await updatePushButton()}catch(error){reportError('Não foi possível verificar as notificações',error)}
  try{await refreshNotificationBadge()}catch(error){reportError('Não foi possível verificar notificações não lidas',error)}
  void trackCurrentUserAccess();
@@ -3161,13 +3263,32 @@ function openShoppingShareModal(listId=activeShoppingListId){
  const list=shoppingLists.find(item=>item.id===listId);
  if(!list||list.ownerId!==currentUser?.id)return;
  $('shoppingShareModal').dataset.listId=listId;
- $('shoppingShareForm').reset();$('saveShoppingShareButton').disabled=false;$('shoppingShareModal').classList.add('show');
+ $('shoppingShareForm').reset();$('saveShoppingShareButton').disabled=false;renderShoppingShareMembers(listId);$('shoppingShareModal').classList.add('show');
  const loadContacts=async()=>{
   try{await loadSavedTaskContacts()}catch(error){reportError('Não foi possível carregar contatos salvos',error)}
   $('shoppingShareContacts').innerHTML=savedTaskContacts.map(contact=>`<option value="${escapeHTML(contact.email)}">${escapeHTML(contact.display_name)}</option>`).join('');
  };
  void loadContacts();
  requestAnimationFrame(()=>{$('shoppingShareEmail').focus()});
+}
+function renderShoppingShareMembers(listId){
+ const members=shoppingMembers.filter(member=>member.list_id===listId&&member.owner_id===currentUser?.id);
+ $('shoppingShareMembersField').hidden=members.length===0;
+ $('shoppingShareMembers').innerHTML=members.map(member=>{
+  const name=member.display_name||member.email;
+  return `<div class="shopping-share-member"><span class="shopping-share-member-details"><strong class="shopping-share-member-name">${escapeHTML(name)}</strong><small class="shopping-share-member-email">${escapeHTML(member.email)}</small></span><button class="shopping-share-remove" type="button" data-shopping-unshare="${escapeHTML(member.participant_user_id)}" aria-label="Remover acesso de ${escapeHTML(name)}">Remover</button></div>`;
+ }).join('');
+}
+async function unshareShoppingList(participantId,button){
+ const listId=$('shoppingShareModal').dataset.listId;
+ if(!listId)return;
+ button.disabled=true;
+ try{
+  await invokeShoppingList({action:'unshare_shopping_list',list_id:listId,participant_user_id:participantId});
+  await loadShoppingData();
+  renderShoppingShareMembers(listId);
+  toast('Acesso removido.');
+ }catch(error){button.disabled=false;reportError('Não foi possível remover o acesso à lista',error)}
 }
 async function shareShoppingList(event){
  event.preventDefault();
@@ -3185,6 +3306,10 @@ $('shoppingListForm').addEventListener('submit',createShoppingList);
 $('createShoppingListButton').addEventListener('click',openShoppingListModal);
 $('shoppingItemForm').addEventListener('submit',saveShoppingItem);
 $('shoppingShareForm').addEventListener('submit',shareShoppingList);
+$('shoppingShareMembers').addEventListener('click',event=>{
+ const button=event.target.closest('[data-shopping-unshare]');
+ if(button)void unshareShoppingList(button.dataset.shoppingUnshare,button);
+});
 $('shoppingFilters').addEventListener('click',event=>{
  const button=event.target.closest('[data-shopping-filter]');if(!button)return;
  shoppingFilter=button.dataset.shoppingFilter;
