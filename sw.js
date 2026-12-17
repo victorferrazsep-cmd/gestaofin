@@ -89,9 +89,26 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('pushsubscriptionchange', event => {
   event.waitUntil((async () => {
+    try {
+      const subscription = event.newSubscription || (
+        Notification.permission === 'granted' && event.oldSubscription
+          ? await self.registration.pushManager.subscribe(event.oldSubscription.options)
+          : null
+      );
+      if (subscription) {
+        await notifyClients({
+          type: 'push-subscription-changed',
+          subscription: subscription.toJSON(),
+          oldEndpoint: event.oldSubscription?.endpoint || null
+        });
+        return;
+      }
+    } catch (error) {
+      console.error('Could not renew the push subscription.', error);
+    }
     if (Notification.permission === 'granted') {
-      await self.registration.showNotification('Notificações desativadas', {
-        body: 'Os avisos do FFinance foram desativados neste dispositivo.',
+      await self.registration.showNotification('Notificações precisam de atenção', {
+        body: 'Abra o FFinance para reativar os avisos neste dispositivo.',
         icon: ICON_URL,
         badge: ICON_URL,
         tag: 'fffinance-notifications-disabled',

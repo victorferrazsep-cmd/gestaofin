@@ -1083,6 +1083,7 @@ function base64UrlToBytes(value){
 const PUSH_ACTIVE_STORAGE_KEY='fffinance-push-active';
 let pushWasActive=false;
 let pushDisableRequested=false;
+let pushStatusRequestId=0;
 try{pushWasActive=sessionStorage.getItem(PUSH_ACTIVE_STORAGE_KEY)==='true'}catch(error){}
 async function showPushDisabledWarning(){
  try{
@@ -1110,30 +1111,47 @@ async function handlePushActiveChange(active){
   await showPushDisabledWarning();
  }
 }
-async function updatePushButton(){
+function setPushButtonActive(active){
  const button=$('pushNotificationsButton');
- button.hidden=!currentUser;
- button.classList.remove('is-enabled');
- button.dataset.active='false';
- button.setAttribute('aria-pressed','false');
- $('notificationIcon').textContent='🔔';
- $('notificationPermissionButton').textContent='Ativar avisos';
- button.setAttribute('aria-label','Abrir notificações');
- button.title='Abrir notificações';
- if(!currentUser){pushWasActive=false;sessionStorage.removeItem(PUSH_ACTIVE_STORAGE_KEY);return}
- if(getPushSupportMessage()){await handlePushActiveChange(false);return}
- if(Notification.permission!=='granted'){await handlePushActiveChange(false);return}
- const registration=await navigator.serviceWorker.getRegistration(new URL('.',document.baseURI).pathname);
- const subscription=await registration?.pushManager.getSubscription();
- if(!subscription){await handlePushActiveChange(false);return}
- const {data,error}=await db.from('push_subscriptions').select('endpoint').eq('user_id',currentUser.id).eq('endpoint',subscription.endpoint).maybeSingle();
- if(error)throw error;
- const active=Notification.permission==='granted'&&Boolean(data);
- $('notificationIcon').textContent=active?'🔔 ✓':'🔔';
- $('notificationPermissionButton').textContent=active?'Desativar avisos':'Ativar avisos';
+ button.classList.toggle('is-enabled',active);
  button.dataset.active=String(active);
  button.setAttribute('aria-pressed',String(active));
- button.classList.toggle('is-enabled',active);
+ $('notificationIcon').textContent=active?'🔔 ✓':'🔔';
+ $('notificationPermissionButton').textContent=active?'Desativar avisos':'Ativar avisos';
+}
+async function updatePushButton(){
+ const button=$('pushNotificationsButton');
+ const requestId=++pushStatusRequestId,user=currentUser;
+ const isLatestRequest=()=>requestId===pushStatusRequestId&&user===currentUser;
+ button.hidden=!user;
+ button.setAttribute('aria-label','Abrir notificações');
+ button.title='Abrir notificações';
+ if(!user){
+  setPushButtonActive(false);
+  pushWasActive=false;
+  try{sessionStorage.removeItem(PUSH_ACTIVE_STORAGE_KEY)}catch(error){}
+  return;
+ }
+ if(getPushSupportMessage()||Notification.permission!=='granted'){
+  if(!isLatestRequest())return;
+  setPushButtonActive(false);
+  await handlePushActiveChange(false);
+  return;
+ }
+ const registration=await navigator.serviceWorker.getRegistration(new URL('.',document.baseURI).pathname);
+ if(!isLatestRequest())return;
+ const subscription=await registration?.pushManager.getSubscription();
+ if(!isLatestRequest())return;
+ if(!subscription){
+  setPushButtonActive(false);
+  await handlePushActiveChange(false);
+  return;
+ }
+ const {data,error}=await db.from('push_subscriptions').select('endpoint').eq('user_id',currentUser.id).eq('endpoint',subscription.endpoint).maybeSingle();
+ if(error)throw error;
+ if(!isLatestRequest())return;
+ const active=Boolean(data);
+ setPushButtonActive(active);
  await handlePushActiveChange(active);
 }
 function setNotificationBadge(hasUnread){
@@ -1233,7 +1251,18 @@ if('serviceWorker'in navigator){
   }
   if(event.data?.type==='notifications-read')setNotificationBadge(false);
   if(event.data?.type==='push-subscription-changed'||event.data?.type==='push-disabled'){
-   if(currentUser)void updatePushButton().catch(error=>reportError('Não foi possível verificar as notificações',error));
+   if(currentUser&&event.data.subscription){
+    void (async()=>{
+     const user=currentUser,subscription=event.data.subscription;
+     const {error}=await db.from('push_subscriptions').upsert({user_id:user.id,endpoint:subscription.endpoint,subscription},{onConflict:'user_id,endpoint'});
+     if(error)throw error;
+     if(event.data.oldEndpoint&&event.data.oldEndpoint!==subscription.endpoint){
+      const {error:deleteError}=await db.from('push_subscriptions').delete().eq('user_id',user.id).eq('endpoint',event.data.oldEndpoint);
+      if(deleteError)throw deleteError;
+     }
+     if(currentUser===user)await updatePushButton();
+    })().catch(error=>reportError('Não foi possível atualizar a inscrição de notificações',error));
+   }else if(currentUser)void updatePushButton().catch(error=>reportError('Não foi possível verificar as notificações',error));
   }
  });
 }
